@@ -385,3 +385,90 @@ h2.section-title{font-size:34px;font-weight:800;letter-spacing:-.01em;line-heigh
   .hero-tab{flex:1;text-align:center}
   .trust-row{gap:12px}
 }
+/* ==========================================================================
+   v2 — светлая строгая тема (белый фон, информативная сетка)
+   Переопределяет тёмные компоненты «Ночной трассы» для всего сайта
+   ========================================================================== */
+.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.logo-word b{color:var(--ink)}
+.logo-word span{color:var(--accent)}
+.main-nav a{color:var(--muted)}
+.main-nav a:hover,.main-nav a.active{color:var(--ink)}
+.burger{border-color:var(--line)}
+.burger span{background:var(--ink)}
+.header-cta .btn-outline{border-color:var(--line)}
+
+/* --- hero: поиск как главный элемент --- */
+.hero-light{background:#fff;color:var(--ink);padding:64px 0 84px}
+.hero-top{max-width:780px}
+.hero-top h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.accent-mark{box-shadow:inset 0 -12px 0 rgba(255,138,0,.26)}
+.hero-light .hero-sub{color:var(--muted);font-size:17px;margin-top:16px;max-width:660px}
+.searchbar{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr auto 1.15fr 1px 1fr 1px 1fr auto;align-items:stretch;overflow:hidden}
+.sb-field{padding:13px 18px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sb-field label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
+.sb-field input,.sb-field select{border:none;outline:none;font-size:15.5px;font-weight:600;color:var(--ink);background:transparent;width:100%;padding:0}
+.sb-field input::placeholder{color:#A5B2C4;font-weight:500}
+.sb-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6B82' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:20px;cursor:pointer}
+.sb-arrow{display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:18px;padding:0 2px}
+.sb-sep{background:var(--line);margin:12px 0}
+.sb-btn{border-radius:0;padding:0 36px;font-size:16px}
+.hero-popular{margin-top:16px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted-2)}
+.hero-popular a{color:var(--muted);font-weight:600;border-bottom:1px solid transparent;transition:.2s}
+.hero-popular a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* --- два кабинета --- */
+.cab-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cab-card{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:18px;transition:box-shadow .2s ease,transform .2s ease}
+.cab-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.cab-head{display:flex;gap:16px;align-items:flex-start}
+.cab-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,138,0,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cab-icon svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cab-tag{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted-2)}
+.cab-head h2{font-size:21px;font-weight:800;margin-top:4px;letter-spacing:-.01em}
+.cab-list{display:flex;flex-direction:column;gap:10px;flex:1}
+.cab-list li{position:relative;padding-left:24px;font-size:14.5px;color:#33415C}
+.cab-list li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.cab-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cab-note{font-size:12.5px;color:var(--muted-2)}
+
+/* --- светлая обвязка внутренних страниц --- */
+.page-hero{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:44px 0 48px}
+.page-hero h1{font-size:34px}
+.page-hero p{color:var(--muted)}
+.breadcrumbs{color:var(--muted-2)}
+.breadcrumbs a:hover{color:var(--ink)}
+.breadcrumbs span{color:#C4CEDC}
+.filters-card{margin-top:28px}
+.form-layout{margin-top:28px}
+.cta-band{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.cta-band p{color:var(--muted)}
+.tips-card{background:#fff;border:1px solid var(--line);color:#33415C;box-shadow:var(--shadow)}
+.tips-card h4{color:var(--ink)}
+.compare-note{background:#fff;border:1px solid var(--line);color:#33415C}
+.compare-note b{color:var(--ink)}
+.site-footer{background:#FAFBFC;color:var(--muted);border-top:1px solid var(--line)}
+.footer-col h5{color:var(--ink)}
+.footer-col a{color:var(--muted)}
+.footer-col a:hover{color:var(--ink)}
+.footer-about p{color:var(--muted)}
+.footer-bottom{border-top:1px solid var(--line);color:var(--muted-2)}
+.footer-bottom a{color:var(--muted-2)}
+.footer-bottom a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .main-nav{background:#fff;border-bottom:1px solid var(--line)}
+  .main-nav a{border-bottom:1px solid var(--line);color:var(--ink)}
+}
+@media (max-width:1024px){
+  .searchbar{grid-template-columns:1fr 1fr}
+  .sb-sep{display:none}
+  .sb-btn{grid-column:1/-1;padding:16px}
+  .cab-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .searchbar{grid-template-columns:1fr}
+  .hero-light{padding:44px 0 60px}
+  .hero-top h1{font-size:31px}
+  .cab-card{padding:22px 18px}
+}

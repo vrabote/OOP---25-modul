@@ -361,6 +361,13 @@
     if (rfTo && pTo) rfTo.value = pTo;
   } catch (e) {}
 
+  /* ---------- Кнопки «скоро» (вход в кабинеты) ---------- */
+  $$('.js-soon').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast('Вход и регистрация откроются после запуска личного кабинета');
+    });
+  });
+
   /* ---------- Год в футере ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
