@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разместить груз — бесплатно | Вобратку</title>
+  <meta name="description" content="Разместите груз на Вобратку: маршрут, дата, вес и кузов — форма на 2 минуты. Объявление увидят перевозчики, которые уже едут в вашу сторону или обратно.">
+  <meta name="theme-color" content="#0B1526">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ==== TILDA-СЕКЦИЯ: ХЕДЕР ==== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-mark" src="assets/img/logo.svg" alt="Вобратку">
+      <span class="logo-word"><b>ВОБРАТКУ</b><span>vobratku.ru</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="birzha.html">Биржа грузов</a>
+      <a href="dlya-perevozchikov.html">Перевозчикам</a>
+      <a href="dlya-zakazchikov.html">Заказчикам</a>
+      <a href="index.html#pricing">Тарифы</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="header-cta">
+      <a href="add-cargo.html" class="btn btn-accent btn-sm">Разместить груз</a>
+      <button class="burger" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ==== TILDA-СЕКЦИЯ: ШАПКА СТРАНИЦЫ ==== -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="index.html">Главная</a><span>/</span>Разместить груз</nav>
+    <h1>Разместите груз — машины найдут сами</h1>
+    <p>Заполните форму за пару минут: объявление увидят перевозчики, которые уже идут в вашу сторону или едут обратно. Размещение бесплатное.</p>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ФОРМА + ПРЕВЬЮ ==== (в Tilda: форма — нативной, превью — T123) ==== -->
+<section class="section section-light" style="padding-top:0">
+  <div class="container">
+    <div class="form-layout">
+
+      <div class="form-card">
+        <form class="js-demo-form" id="addCargoForm" novalidate>
+          <div class="form-body">
+            <h2>Заявка на перевозку</h2>
+            <p class="form-sub">Поля со звёздочкой обязательны.</p>
+            <div class="form-grid">
+
+              <span class="form-divider">Маршрут</span>
+              <div class="field field-light">
+                <label for="acFrom">Откуда *</label>
+                <input class="input-light" id="acFrom" type="text" required placeholder="Москва">
+              </div>
+              <div class="field field-light">
+                <label for="acTo">Куда *</label>
+                <input class="input-light" id="acTo" type="text" required placeholder="Казань">
+              </div>
+              <div class="field field-light">
+                <label for="acDate">Дата погрузки *</label>
+                <input class="input-light" id="acDate" type="date" required>
+              </div>
+              <div class="field field-light">
+                <label for="acCargoType">Тип груза</label>
+                <select class="input-light" id="acCargoType">
+                  <option>Обычный</option>
+                  <option>Хрупкий</option>
+                  <option>Продукты</option>
+                  <option>Опасный (ADR)</option>
+                  <option>Негабаритный</option>
+                </select>
+              </div>
+
+              <span class="form-divider">Груз и кузов</span>
+              <div class="field field-light full">
+                <label for="acCargo">Название груза *</label>
+                <input class="input-light" id="acCargo" type="text" required placeholder="Стройматериалы, паллеты">
+              </div>
+              <div class="field field-light">
+                <label for="acWeight">Вес, т</label>
+                <input class="input-light" id="acWeight" type="number" step="0.1" min="0" placeholder="20">
+              </div>
+              <div class="field field-light">
+                <label for="acVolume">Объём, м³</label>
+                <input class="input-light" id="acVolume" type="number" step="0.1" min="0" placeholder="82">
+              </div>
+              <div class="field field-light full">
+                <label for="acBody">Желаемый кузов</label>
+                <select class="input-light" id="acBody">
+                  <option>Любой</option>
+                  <option>Тент</option>
+                  <option>Рефрижератор</option>
+                  <option>Бортовой</option>
+                  <option>Изотерм</option>
+                  <option>Фургон</option>
+                </select>
+              </div>
+
+              <span class="form-divider">Цена</span>
+              <div class="full">
+                <div class="price-radio">
+                  <label><input type="radio" name="priceMode" value="negotiable" checked> По договорённости</label>
+                  <label><input type="radio" name="priceMode" value="perTrip"> ₽ за рейс</label>
+                  <label><input type="radio" name="priceMode" value="perKm"> ₽ за км</label>
+                </div>
+                <div class="field field-light" style="margin-top:12px">
+                  <label for="acPrice">Ставка</label>
+                  <input class="input-light" id="acPrice" type="number" min="0" placeholder="60000">
+                </div>
+              </div>
+
+              <span class="form-divider">Контакты</span>
+              <div class="field field-light">
+                <label for="acName">Имя *</label>
+                <input class="input-light" id="acName" type="text" required placeholder="Иван">
+              </div>
+              <div class="field field-light">
+                <label for="acPhone">Телефон *</label>
+                <input class="input-light" id="acPhone" type="tel" required placeholder="+7 900 000-00-00">
+              </div>
+              <div class="field field-light full">
+                <label for="acContact">Telegram или e-mail</label>
+                <input class="input-light" id="acContact" type="text" placeholder="@ivan или mail@example.ru">
+              </div>
+              <div class="field field-light full">
+                <label for="acComment">Комментарий</label>
+                <textarea class="input-light" id="acComment" placeholder="Адреса погрузки/выгрузки, окна по времени, особые условия"></textarea>
+              </div>
+              <div class="full">
+                <label class="consent">
+                  <input type="checkbox" id="acConsent" required>
+                  Согласен с условиями сервиса и обработкой персональных данных
+                </label>
+              </div>
+              <div class="full">
+                <button class="btn btn-accent btn-lg btn-block" type="submit">Опубликовать груз</button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-success">
+            <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Заявка принята!</h3>
+            <p>Объявление появится на бирже, и машины по маршруту увидят его сразу. Демо-режим: заявка никуда не отправлена — в боевой версии подключим почту, Telegram и CRM.</p>
+            <a href="birzha.html" class="btn btn-outline">Вернуться на биржу</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="side-stack">
+        <div class="preview-card">
+          <div class="preview-label">Так будет выглядеть объявление</div>
+          <article class="load-card">
+            <div class="load-badges"><span class="badge badge-ftl">FTL</span></div>
+            <div class="load-route"><span id="pvFrom">Откуда</span> <span class="arrow">→</span> <span id="pvTo">Куда</span></div>
+            <div class="load-cargo" id="pvCargo">Название груза</div>
+            <div class="load-meta">
+              <div><span class="k">Погрузка:</span> <b id="pvDate">дата погрузки</b></div>
+              <div><span class="k">Кузов:</span> <b id="pvBody">любой кузов</b></div>
+              <div><span class="k">Вес:</span> <b id="pvWeight">вес —</b></div>
+              <div><span class="k">Объём:</span> <b id="pvVolume">объём —</b></div>
+            </div>
+            <div class="load-footer">
+              <div class="load-price"><span id="pvPrice">По договорённости</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tips-card">
+          <h4>3 способа ускорить подбор</h4>
+          <ul class="tips-list">
+            <li>Приложите фото груза и точный адрес погрузки — отклики приходят заметно быстрее.</li>
+            <li>Укажите вес, габариты и окно погрузки — меньше уточняющих звонков и срывов.</li>
+            <li>Держите ставку в рынке: средняя ставка по направлению появится в PRO-статистике.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ФУТЕР ==== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="logo">
+          <img class="logo-mark" src="assets/img/logo.svg" alt="Вобратку">
+          <span class="logo-word"><b>ВОБРАТКУ</b><span>vobratku.ru</span></span>
+        </a>
+        <p>Сервис попутных грузов: перевозчики закрывают обратный рейс, заказчики находят машину быстрее. Бесплатно для перевозчиков и грузоотправителей.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Сервис</h5>
+        <a href="birzha.html">Биржа грузов</a>
+        <a href="add-cargo.html">Разместить груз</a>
+        <a href="index.html#pricing">Тарифы</a>
+        <a href="index.html#faq">Вопросы и ответы</a>
+      </div>
+      <div class="footer-col">
+        <h5>Аудитория</h5>
+        <a href="dlya-perevozchikov.html">Перевозчикам</a>
+        <a href="dlya-zakazchikov.html">Заказчикам</a>
+        <a href="dlya-perevozchikov.html#route-form">Указать маршрут</a>
+      </div>
+      <div class="footer-col footer-contacts">
+        <h5>Контакты</h5>
+        <a href="mailto:hello@vobratku.ru"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>hello@vobratku.ru</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l6 2.5 2 6z"/><path d="M21 3l-4.5 16-4.5-6"/></svg>Telegram-бот @vobratku_bot — скоро</a>
+        <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h5v7h-5z"/></svg>Сообщество VK — скоро</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Вобратку · vobratku.ru</span>
+      <span>Демо-версия сайта: грузы на бирже — примеры. <a href="#">Оферта</a> · <a href="#">Конфиденциальность</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

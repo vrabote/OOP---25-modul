@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перевозчикам — попутный груз в обратку | Вобратку</title>
+  <meta name="description" content="Груз в обратную сторону без диспетчеров и комиссий: укажите маршрут — Вобратку подберёт попутку и обратку. Бесплатно для перевозчиков.">
+  <meta name="theme-color" content="#0B1526">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ==== TILDA-СЕКЦИЯ: ХЕДЕР ==== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-mark" src="assets/img/logo.svg" alt="Вобратку">
+      <span class="logo-word"><b>ВОБРАТКУ</b><span>vobratku.ru</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="birzha.html">Биржа грузов</a>
+      <a href="dlya-perevozchikov.html">Перевозчикам</a>
+      <a href="dlya-zakazchikov.html">Заказчикам</a>
+      <a href="index.html#pricing">Тарифы</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="header-cta">
+      <a href="add-cargo.html" class="btn btn-accent btn-sm">Разместить груз</a>
+      <button class="burger" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ==== TILDA-СЕКЦИЯ: ШАПКА СТРАНИЦЫ ==== -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="index.html">Главная</a><span>/</span>Перевозчикам</nav>
+    <h1>Груз в обратную сторону — без диспетчеров и комиссий</h1>
+    <p>Укажите маршрут — «Вобратку» подберёт попутку и обратку: полные рейсы, сборные грузы и догруз по пути. Для дальнобойщиков, ИП и малых автопарков.</p>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ФОРМА МАРШРУТА ==== (в Tilda: форма — нативной, Benefits — T123) ==== -->
+<section class="section section-light" id="route-form" style="padding-top:0">
+  <div class="container">
+    <div class="form-layout">
+
+      <div class="form-card">
+        <form id="routeForm" novalidate>
+          <div class="form-body">
+            <h2>Укажите маршрут — пришлём грузы</h2>
+            <p class="form-sub">Сохранённый маршрут работает как подписка: новые подходящие грузы будут приходить уведомлением.</p>
+            <div class="form-grid">
+              <div class="field field-light">
+                <label for="rfName">Имя *</label>
+                <input class="input-light" id="rfName" type="text" required placeholder="Сергей">
+              </div>
+              <div class="field field-light">
+                <label for="rfPhone">Телефон *</label>
+                <input class="input-light" id="rfPhone" type="tel" required placeholder="+7 900 000-00-00">
+              </div>
+              <div class="field field-light">
+                <label for="rfFrom">Откуда *</label>
+                <input class="input-light" id="rfFrom" type="text" required placeholder="Москва">
+              </div>
+              <div class="field field-light">
+                <label for="rfTo">Куда *</label>
+                <input class="input-light" id="rfTo" type="text" required placeholder="Казань">
+              </div>
+              <div class="field field-light">
+                <label for="rfDate">Дата выезда</label>
+                <input class="input-light" id="rfDate" type="date">
+              </div>
+              <div class="field field-light">
+                <label for="rfBody">Кузов</label>
+                <select class="input-light" id="rfBody">
+                  <option>Тент</option>
+                  <option>Рефрижератор</option>
+                  <option>Бортовой</option>
+                  <option>Изотерм</option>
+                  <option>Фургон</option>
+                </select>
+              </div>
+              <div class="field field-light full">
+                <label for="rfComment">Комментарий</label>
+                <textarea class="input-light" id="rfComment" placeholder="Свободный ли транспорт, готовы ли на догруз/сборный груз, окна по времени"></textarea>
+              </div>
+              <div class="full">
+                <label class="consent">
+                  <input type="checkbox" id="rfConsent" required>
+                  Согласен с условиями сервиса и обработкой персональных данных
+                </label>
+              </div>
+              <div class="full">
+                <button class="btn btn-accent btn-lg btn-block" type="submit">Подбирать для меня грузы</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-success">
+            <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Маршрут сохранён!</h3>
+            <p>Подходящие грузы придут уведомлением, как только появятся. Демо-режим: данные никуда не отправлены — в боевой версии подключим Telegram-бота и e-mail.</p>
+            <a href="birzha.html" class="btn btn-outline">Смотреть биржу пока</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="side-stack">
+        <div class="tips-card">
+          <h4>Что это даёт на практике</h4>
+          <ul class="tips-list">
+            <li>Закрытая обратка: рейс 400 км порожняком стоит ~10 000 ₽ — попутка эти деньги возвращает.</li>
+            <li>Прямой контакт с заказчиком: никаких диспетчерских наценок в вашей ставке.</li>
+            <li>Уведомление первым: подходящий груз уходит тому, кто откликнулся раньше.</li>
+            <li>0 ₽ комиссии с рейса: цену и оплату вы согласуете сами.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-label">Кому подходит</div>
+          <ul class="tips-list" style="color:var(--muted)">
+            <li style="color:#33415C">Дальнобойщикам-одиночкам и ИП с одним авто</li>
+            <li style="color:#33415C">Малым автопаркам на 3–20 машин</li>
+            <li style="color:#33415C">Диспетчерам — для подбора обратки под рейс</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ВЫГОДЫ ==== (нативно: FLR-сетка 4 карточки) ==== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Зачем это нужно</span>
+      <h2 class="section-title">Четыре причины закрыть порожняк</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M1 6h12v10H1z"/><path d="M13 9h4.5L21 12.5V16h-8"/><circle cx="6" cy="18.5" r="2"/><circle cx="17" cy="18.5" r="2"/></svg></div>
+        <h4>Обратка вместо порожняка</h4>
+        <p>Попутка и обратка по вашему маршруту. Каждый закрытый километр возврата — это экономия топлива и амортизации.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <h4>Контакты напрямую</h4>
+        <p>Звонок заказчику без посредников. Вы не платите диспетчеру и не делитесь ставкой с биржей.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h4>Груз первым</h4>
+        <p>Сохранённый маршрут + Telegram-бот: уведомление о новом грузе приходит раньше, чем объявление уйдёт в общие чаты.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+        <h4>Без «лицензий»</h4>
+        <p>Не нужно покупать доступы на 30 дней, как на крупных биржах. Регистрация — и вы в поиске.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: КАК ПОДБОР РАБОТАЕТ ==== (нативно: 4 шага GE/иконки) ==== -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Механика</span>
+      <h2 class="section-title">Как работает подбор</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="big-num">01</div>
+        <h4>Укажите маршрут и кузов</h4>
+        <p>Города, дата выезда, тип кузова и свободный объём — одна короткая форма.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="big-num">02</div>
+        <h4>Получите подборку грузов</h4>
+        <p>Лента биржи + уведомления: попутка по пути и обратка в конечной точке.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="big-num">03</div>
+        <h4>Созвонитесь напрямую</h4>
+        <p>Открытые контакты видны сразу. Цена, сроки и оплата — по договорённости с заказчиком.</p>
+      </div>
+      <div class="step-card dark reveal">
+        <div class="big-num">04</div>
+        <h4>Езжайте с грузом</h4>
+        <p>Договор-заявка и накладная фиксируют условия; рейс закрывает порожний пробег.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ДОКУМЕНТЫ ==== (нативно: 2 текстовых блока/списка) ==== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Подготовка</span>
+      <h2 class="section-title">Что нужно для старта</h2>
+    </div>
+    <div class="docs-grid">
+      <div class="docs-card reveal">
+        <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Водителю-частнику</h4>
+        <ul>
+          <li>Паспорт</li>
+          <li>СТС на автомобиль или прицеп</li>
+          <li>Водительское удостоверение категории C/E</li>
+          <li>Реквизиты для получения оплаты</li>
+        </ul>
+      </div>
+      <div class="docs-card reveal">
+        <h4><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01M12 10h.01M15 10h.01M9 13h.01M12 13h.01M15 13h.01"/></svg>Компании и ИП</h4>
+        <ul>
+          <li>Карточка предприятия (реквизиты)</li>
+          <li>Доверенность на водителя</li>
+          <li>Транспортная накладная / ЭТрН — с 01.09.2026</li>
+          <li>Договор-заявка на рейс с условиями простоя</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: СРАВНЕНИЕ С ATI ==== (нативно: таблица Tilda) ==== -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Честное сравнение</span>
+      <h2 class="section-title">«Вобратку» против крупных бирж и диспетчеров</h2>
+      <p class="section-sub">Цены конкурентов — по открытым прайсам 2026 года; сверяйте на официальных сайтах.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th class="us-col">Вобратку</th>
+            <th>ATI.SU</th>
+            <th>Диспетчеры и брокеры</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Доступ к контактам</td>
+            <td class="us win">Бесплатно; PRO — 299 ₽/мес (скоро)</td>
+            <td>Лицензия от 2 750 ₽ / 30 дней</td>
+            <td>Через диспетчера, наценка в ставке</td>
+          </tr>
+          <tr>
+            <td>Размещение груза / машины</td>
+            <td class="us win">Бесплатно</td>
+            <td>Бесплатно</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Уведомления по маршруту</td>
+            <td class="us">Telegram-бот (скоро), бесплатно</td>
+            <td>Платно: от 0,4 ₽ за груз («атисы»)</td>
+            <td>Звонки и чаты</td>
+          </tr>
+          <tr>
+            <td>Проверка контрагента</td>
+            <td class="us">Телефон + отзывы и рейтинг (скоро)</td>
+            <td>«Светофор+» — 900 ₽ / 30 дней</td>
+            <td>На свой риск</td>
+          </tr>
+          <tr>
+            <td>Комиссия с рейса</td>
+            <td class="us win">0%</td>
+            <td>0%</td>
+            <td class="lose">10–20% к ставке</td>
+          </tr>
+          <tr>
+            <td>Порог входа</td>
+            <td class="us win">Регистрация за 2 минуты</td>
+            <td>Покупка лицензии</td>
+            <td>Договор и круг доверия</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: FAQ ==== (нативно: блок FAQ, 3 вопроса) ==== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Вопросы перевозчиков</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button">Сколько это стоит?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Сейчас — 0 ₽ за всё. Позже появится PRO за 299 ₽/мес (безлимитные контакты, мгновенные уведомления, приоритет в выдаче). Комиссию с рейса не берём никогда.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Как быстро придёт первый груз?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">На загруженных коридорах (Москва — Поволжье — Урал, Юг) — в тот же день: уведомление по маршруту плюс живая лента биржи. На редких направлениях заявка встаёт в очередь ручного подбора — так мы нарабатываем ликвидность.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Что нужно, чтобы звонить заказчику?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Зарегистрироваться и подтвердить телефон. Контакты открытых объявлений видны всем участникам; доступ к закрытым заявкам войдёт в PRO.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: CTA-БАННЕР ==== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Обратка ближе, чем кажется</h2>
+      <p>Укажите маршрут — и первые подходящие грузы придут в течение дня.</p>
+      <div class="cta-actions">
+        <a href="#route-form" class="btn btn-accent btn-lg">Указать маршрут</a>
+        <a href="birzha.html" class="btn btn-ghost btn-lg">Смотреть биржу</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== TILDA-СЕКЦИЯ: ФУТЕР ==== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="logo">
+          <img class="logo-mark" src="assets/img/logo.svg" alt="Вобратку">
+          <span class="logo-word"><b>ВОБРАТКУ</b><span>vobratku.ru</span></span>
+        </a>
+        <p>Сервис попутных грузов: перевозчики закрывают обратный рейс, заказчики находят машину быстрее. Бесплатно для перевозчиков и грузоотправителей.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Сервис</h5>
+        <a href="birzha.html">Биржа грузов</a>
+        <a href="add-cargo.html">Разместить груз</a>
+        <a href="index.html#pricing">Тарифы</a>
+        <a href="index.html#faq">Вопросы и ответы</a>
+      </div>
+      <div class="footer-col">
+        <h5>Аудитория</h5>
+        <a href="dlya-perevozchikov.html">Перевозчикам</a>
+        <a href="dlya-zakazchikov.html">Заказчикам</a>
+        <a href="dlya-perevozchikov.html#route-form">Указать маршрут</a>
+      </div>
+      <div class="footer-col footer-contacts">
+        <h5>Контакты</h5>
+        <a href="mailto:hello@vobratku.ru"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>hello@vobratku.ru</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l6 2.5 2 6z"/><path d="M21 3l-4.5 16-4.5-6"/></svg>Telegram-бот @vobratku_bot — скоро</a>
+        <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h5v7h-5z"/></svg>Сообщество VK — скоро</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Вобратку · vobratku.ru</span>
+      <span>Демо-версия сайта: грузы на бирже — примеры. <a href="#">Оферта</a> · <a href="#">Конфиденциальность</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
