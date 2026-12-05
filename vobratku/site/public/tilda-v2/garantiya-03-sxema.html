@@ -1,0 +1,67 @@
+<style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-gr{padding:clamp(40px,5vw,86px) 0;border-top:1px solid var(--line)}
+.vb-gr__h{margin:16px 0 20px;max-width:20em}
+.vb-gr__lead{max-width:48em}
+.vb-gr__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(28px,4vw,48px)}
+.vb-gr__c{border:1px solid var(--line);border-radius:20px;padding:22px}
+.vb-gr__n{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.vb-gr__t{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.vb-gr__d{font-size:14px;line-height:1.55;color:var(--body);margin-top:8px}
+.vb-gr__bar{display:flex;gap:8px;margin-top:38px;flex-wrap:wrap}
+.vb-gr__seg{flex:1 1 120px;height:8px;border-radius:99px;background:var(--soft)}
+.vb-gr__seg--on{background:var(--lime)}
+.vb-gr__labels{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+@media (max-width:900px){.vb-gr__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vb-gr__grid{grid-template-columns:1fr}}
+</style>
+<section class="vb vb-gr"><div class="vb__in">
+ <div class="vb__eyebrow">Гарантия оплаты · 1,5 % от фрахта</div>
+ <h2 class="vb__h2 vb-gr__h">Деньги двигаются только после выгрузки</h2>
+ <p class="vb__lead vb-gr__lead">Это не страховка и не кредит. Это расчётный контур: фрахт резервируется
+ на счёте сервиса и разблокируется перевозчику после подтверждения выгрузки.</p>
+ <div class="vb-gr__grid"><div class="vb-gr__c"><div class="vb-gr__n">1</div><div class="vb-gr__t">Резерв</div><p class="vb-gr__d">Грузовладелец включает гарантию в заявке — сумма резервируется на счёте сервиса.</p></div><div class="vb-gr__c"><div class="vb-gr__n">2</div><div class="vb-gr__t">Рейс</div><p class="vb-gr__d">Перевозчик забирает груз. Статусы и фото фиксируются в приложении.</p></div><div class="vb-gr__c"><div class="vb-gr__n">3</div><div class="vb-gr__t">Подтверждение</div><p class="vb-gr__d">Выгрузка подтверждена — деньги разблокируются.</p></div><div class="vb-gr__c"><div class="vb-gr__n">4</div><div class="vb-gr__t">Выплата</div><p class="vb-gr__d">Перевозчику в течение рабочего дня. При споре — разбор с обеих сторон.</p></div></div>
+ <div class="vb-gr__bar"><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div></div>
+ <div class="vb-gr__labels"><span>Фрахт 38 500 ₽</span><span>Резерв на счёте</span>
+ <span>Выгрузка подтверждена</span><span>Выплата перевозчику</span></div>
+</div></section>

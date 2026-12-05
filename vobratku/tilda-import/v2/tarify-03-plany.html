@@ -1,0 +1,65 @@
+<style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-pl{padding:clamp(36px,4vw,64px) 0}
+.vb-pl__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vb-pl__c{border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column}
+.vb-pl__c--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb-pl__tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb-pl__c--on .vb-pl__tag{color:var(--lime)}
+.vb-pl__p{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.035em;margin-top:12px;line-height:1}
+.vb-pl__per{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.vb-pl__c--on .vb-pl__per{color:#A9B8B1}
+.vb-pl__d{font-size:14px;line-height:1.5;color:var(--muted);margin-top:14px;min-height:3em}
+.vb-pl__c--on .vb-pl__d{color:#A9B8B1}
+.vb-pl__list{display:grid;gap:14px;margin:22px 0 28px;font-size:14.5px;line-height:1.45}
+.vb-pl__li{display:flex;gap:11px;align-items:flex-start}
+.vb-pl__c--on .vb__ico{background:var(--lime)}
+.vb-pl__list .vb__ico{background:#EAF7C6}
+.vb-pl__c .vb__btn{margin-top:auto}
+.vb-pl__note{margin-top:22px;font-size:13px;color:var(--muted);max-width:80ch}
+@media (max-width:900px){.vb-pl__grid{grid-template-columns:1fr}}
+</style>
+<section class="vb vb-pl"><div class="vb__in">
+ <div class="vb-pl__grid"><article class="vb-pl__c vb-pl__c--on"><span class="vb-pl__tag">Перевозчик</span><div class="vb-pl__p">0 ₽<span class="vb-pl__per">+ 1 % с рейса</span></div><p class="vb-pl__d">Всё для попутных загрузок — без оплаты на входе</p><div class="vb-pl__list"><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Лента обраток по вашему маршруту</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Крюк в километрах и цена за км</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Контакты и отклики без лимитов</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Уведомления в Telegram</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>1 % — только после выгрузки</span></div></div><a class="vb__btn vb__btn--wide vb__btn--lime" href="#">Начать бесплатно</a></article><article class="vb-pl__c"><span class="vb-pl__tag">Гарантия оплаты</span><div class="vb-pl__p">1,5 %<span class="vb-pl__per">от фрахта</span></div><p class="vb-pl__d">Деньги у сервиса до подтверждения выгрузки</p><div class="vb-pl__list"><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Галочка в заявке</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Выплата за рабочий день</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Возврат, если рейс не состоялся</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Разбор спора с обеих сторон</span></div></div><a class="vb__btn vb__btn--wide vb__btn--ghost" href="#">Подробнее</a></article><article class="vb-pl__c"><span class="vb-pl__tag">PRO · автопаркам</span><div class="vb-pl__p">2 490 ₽<span class="vb-pl__per">/ мес</span></div><p class="vb-pl__d">Для парка от 3 машин и работы через API</p><div class="vb-pl__list"><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>10 машин и 5 сотрудников</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Пакетный подбор обраток</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Экспорт и API</span></div><div class="vb-pl__li"><span class="vb__ico"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.4 4.4 9.3 10.5 2.6" stroke="#0B1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Документы для бухгалтерии</span></div></div><a class="vb__btn vb__btn--wide vb__btn--ghost" href="#">Обсудить</a></article></div>
+ <p class="vb-pl__note">1 % — добровольный перевод после подтверждения выгрузки. Мы не удерживаем процент
+ с расчётов и не блокируем рейсы за неоплаченный взнос.</p>
+</div></section>

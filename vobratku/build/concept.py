@@ -760,9 +760,71 @@ def pricing():
     c.save("k4-tarify.png")
 
 
+
+
+# --------------------------------------------------------------------------
+# ГАРАНТИЯ
+# --------------------------------------------------------------------------
+def guarantee():
+    H = 1300
+    c = D(Image.new("RGB", (W, H), WHITE))
+    header(c)
+    c.eyebrow(PAD, 152, "1,5 % ОТ ФРАХТА · ВКЛЮЧАЕТСЯ ОДНОЙ ГАЛОЧКОЙ")
+    c.h(PAD, 184, ["Деньги двигаются только", "после выгрузки"], f("extrabold", 72), INK,
+        track=-2.2, lh=1.06)
+    c.wrap(PAD, 372, "Гарантия оплаты — не страховка и не кредит. Это расчётный контур: фрахт "
+                     "резервируется на счёте сервиса и разблокируется перевозчику после "
+                     "подтверждения выгрузки.", f("regular", 18), BODY, 760, lh=1.6)
+
+    y = 500
+    c.line(PAD, y, W - PAD, y, HAIR)
+    steps = [("1", "Резерв", "Грузовладелец включает гарантию в заявке — сумма резервируется на счёте сервиса."),
+             ("2", "Рейс", "Перевозчик забирает груз. Статусы и фото фиксируются в приложении."),
+             ("3", "Подтверждение", "Выгрузка подтверждена — деньги разблокируются."),
+             ("4", "Выплата", "Перевозчику в течение рабочего дня. При споре — разбор с обеих сторон.")]
+    colw = (CW - 3 * 18) / 4
+    for i, (n, ttl, body) in enumerate(steps):
+        x = PAD + i * (colw + 18)
+        c.box([x, y + 40, x + colw, y + 300], radius=22, fill=WHITE, outline=HAIR)
+        c.d.ellipse([x + 24, y + 64, x + 60, y + 100], fill=INK)
+        c.center(x + 42, y + 72, n, f("extrabold", 15), LIME)
+        c.t(x + 24, y + 118, ttl, f("bold", 19), INK)
+        c.wrap(x + 24, y + 148, body, f("regular", 14), BODY, colw - 48, lh=1.55)
+
+    # прогресс-бар
+    y = 880
+    c.t(PAD, y, "Фрахт 38 500 ₽", f("medium", 13), INK)
+    c.t(W - PAD - c.w("Выплата перевозчику", f("medium", 13)), y, "Выплата перевозчику", f("medium", 13), INK)
+    for i in range(4):
+        cw = (CW - 3 * 10) / 4
+        x = PAD + i * (cw + 10)
+        c.d.rounded_rectangle([x, y + 30, x + cw, y + 38], radius=4,
+                              fill=LIME if i < 3 else "#EFF1EC")
+    c.t(PAD, y + 62, "Резерв на счёте", f("regular", 12), MUTED)
+    c.t(PAD + 340, y + 62, "Рейс идёт", f("regular", 12), MUTED)
+    c.t(PAD + 680, y + 62, "Выгрузка подтверждена", f("regular", 12), MUTED)
+    c.t(W - PAD - c.w("Выплата за день", f("regular", 12)), y + 62, "Выплата за день", f("regular", 12), MUTED)
+
+    # СТОИМОСТЬ
+    y = 1020
+    c.box([PAD, y, W - PAD, y + 200], radius=26, fill="#FAFBF7", outline=HAIR)
+    c.t(PAD + 34, y + 30, "СКОЛЬКО ЭТО СТОИТ", f("bold", 11), MUTED, track=1.8)
+    cells = [("38 500 ₽", "фрахт за рейс"), ("578 ₽", "1,5 % за гарантию"),
+             ("+1 %", "взнос после рейса"), ("0 ₽", "если рейс не состоялся")]
+    cw = (CW - 68) / 4
+    for i, (n, lbl) in enumerate(cells):
+        x = PAD + 34 + i * cw
+        c.t(x, y + 66, n, f("extrabold", 28), INK, track=-0.8, top=True)
+        c.t(x, y + 104, lbl, f("regular", 13), MUTED)
+    c.t(PAD + 34, y + 156, "Гарантию платит грузовладелец — 1,5 % от фрахта. Перевозчик получает полную "
+                           "сумму без вычетов.", f("regular", 13), BODY)
+    c.save("k5-garantiya.png")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     desktop()
     pricing()
+    guarantee()
     mobile_page()
     screens()

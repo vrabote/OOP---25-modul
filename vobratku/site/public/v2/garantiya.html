@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гарантия оплаты — vobratku.ru</title>
+<meta name="description" content="Фрахт резервируется до выгрузки и приходит перевозчику в течение рабочего дня. 1,5 %.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-hd{border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:5}
+.vb-hd__in{max-width:1200px;margin:0 auto;padding:0 24px;height:88px;display:flex;align-items:center;gap:28px}
+.vb-hd__logo{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.vb-hd__name{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.vb-hd__name i{font-style:normal;color:var(--muted)}
+.vb-hd__nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600;color:var(--body)}
+.vb-hd__nav a:hover{color:var(--ink)}
+.vb-hd__login{font-size:15px;font-weight:700;margin-left:26px}
+.vb-hd__cta{height:46px;padding:0 24px;font-size:14px}
+@media (max-width:1020px){.vb-hd__nav{display:none}.vb-hd__login{margin-left:auto}}
+@media (max-width:560px){.vb-hd__name{font-size:19px}.vb-hd__cta{padding:0 16px;font-size:13px}}
+</style>
+<header class="vb vb-hd"><div class="vb-hd__in"><a class="vb-hd__logo" href="index.html"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#0B1512"/><path d="M19 27.5V12.5M19 12.5l-5.5 5.5M19 12.5l5.5 5.5" stroke="#C9F24E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vb-hd__name">vobratku<i>.ru</i></span></a>
+<nav class="vb-hd__nav"><a href="kak-rabotaet.html">Как это работает</a><a href="tarify.html">Тарифы</a><a href="garantiya.html" style="color:#0B1512">Гарантия</a><a href="gruzovladelcam.html">Грузовладельцам</a></nav>
+<a class="vb-hd__login" href="#">Войти</a>
+<a class="vb__btn vb__btn--auto vb-hd__cta" href="#">Разместить груз</a>
+</div></header><style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-hs{padding:clamp(40px,5.4vw,80px) 0 clamp(30px,4vw,52px)}
+.vb-hs__h{font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:22px 0 24px;max-width:18em}
+.vb-hs__lead{max-width:44em}
+.vb-hs__b{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.vb-hs__chips{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;font-weight:600;color:var(--muted)}
+@media (max-width:820px){.vb-hs__b .vb__btn{width:100%}}
+</style>
+<section class="vb vb-hs"><div class="vb__in">
+ <div class="vb__eyebrow">1,5 % от фрахта · включается одной галочкой</div>
+ <h1 class="vb-hs__h">Деньги двигаются только<br><span class="vb__mark">после выгрузки</span></h1>
+ <p class="vb__lead vb-hs__lead">Гарантия оплаты — не страховка и не кредит. Это расчётный контур: фрахт резервируется на счёте сервиса и разблокируется перевозчику после подтверждения выгрузки.</p>
+ <div class="vb-hs__b"><a class="vb__btn" href="#">Включить гарантию</a></div>
+ <div class="vb-hs__chips"><span>выплата за день</span><span>возврат при отмене</span></div>
+</div></section><style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-gr{padding:clamp(40px,5vw,86px) 0;border-top:1px solid var(--line)}
+.vb-gr__h{margin:16px 0 20px;max-width:20em}
+.vb-gr__lead{max-width:48em}
+.vb-gr__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(28px,4vw,48px)}
+.vb-gr__c{border:1px solid var(--line);border-radius:20px;padding:22px}
+.vb-gr__n{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.vb-gr__t{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.vb-gr__d{font-size:14px;line-height:1.55;color:var(--body);margin-top:8px}
+.vb-gr__bar{display:flex;gap:8px;margin-top:38px;flex-wrap:wrap}
+.vb-gr__seg{flex:1 1 120px;height:8px;border-radius:99px;background:var(--soft)}
+.vb-gr__seg--on{background:var(--lime)}
+.vb-gr__labels{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+@media (max-width:900px){.vb-gr__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vb-gr__grid{grid-template-columns:1fr}}
+</style>
+<section class="vb vb-gr"><div class="vb__in">
+ <div class="vb__eyebrow">Гарантия оплаты · 1,5 % от фрахта</div>
+ <h2 class="vb__h2 vb-gr__h">Деньги двигаются только после выгрузки</h2>
+ <p class="vb__lead vb-gr__lead">Это не страховка и не кредит. Это расчётный контур: фрахт резервируется
+ на счёте сервиса и разблокируется перевозчику после подтверждения выгрузки.</p>
+ <div class="vb-gr__grid"><div class="vb-gr__c"><div class="vb-gr__n">1</div><div class="vb-gr__t">Резерв</div><p class="vb-gr__d">Грузовладелец включает гарантию в заявке — сумма резервируется на счёте сервиса.</p></div><div class="vb-gr__c"><div class="vb-gr__n">2</div><div class="vb-gr__t">Рейс</div><p class="vb-gr__d">Перевозчик забирает груз. Статусы и фото фиксируются в приложении.</p></div><div class="vb-gr__c"><div class="vb-gr__n">3</div><div class="vb-gr__t">Подтверждение</div><p class="vb-gr__d">Выгрузка подтверждена — деньги разблокируются.</p></div><div class="vb-gr__c"><div class="vb-gr__n">4</div><div class="vb-gr__t">Выплата</div><p class="vb-gr__d">Перевозчику в течение рабочего дня. При споре — разбор с обеих сторон.</p></div></div>
+ <div class="vb-gr__bar"><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div><div class="vb-gr__seg vb-gr__seg--on"></div></div>
+ <div class="vb-gr__labels"><span>Фрахт 38 500 ₽</span><span>Резерв на счёте</span>
+ <span>Выгрузка подтверждена</span><span>Выплата перевозчику</span></div>
+</div></section><style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-cta{padding:clamp(30px,4vw,60px) 0}
+.vb-cta__box{border-radius:32px;padding:clamp(30px,4.4vw,60px);background:var(--ink);color:#fff;
+display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.vb-cta__box--lime{background:var(--lime);color:var(--ink)}
+.vb-cta__h{font-size:clamp(26px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb-cta__s{margin-top:14px;font-size:16px;opacity:.75}
+.vb-cta__b{display:flex;gap:12px;flex-wrap:wrap}
+.vb-cta__box--lime .vb__btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vb-cta__box--lime .vb__btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+@media (max-width:820px){.vb-cta__box{grid-template-columns:1fr}.vb-cta__b .vb__btn{width:100%}}
+</style>
+<section class="vb vb-cta"><div class="vb__in">
+ <div class="vb-cta__box">
+  <div><div class="vb-cta__h">Считайте не «на честном слове», а по схеме</div><div class="vb-cta__s">Гарантия включается одной галочкой в заявке.</div></div>
+  <div class="vb-cta__b"><a class="vb__btn" href="#">Разместить груз</a>
+  <a class="vb__btn vb__btn--ghost" href="#">Стать перевозчиком</a></div>
+ </div>
+</div></section><style>
+*,*::before,*::after{box-sizing:border-box}
+.vb{--ink:#0B1512;--ink2:#22302B;--body:#55615B;--muted:#8A948E;--line:#E4E7E1;
+--soft:#EFF1EC;--lime:#C9F24E;--deep:#A8D62F;--tint:#F4FBE0;--white:#fff;
+font-family:Manrope,'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+.vb__in{max-width:1200px;margin:0 auto;padding:0 24px}
+.vb h1,.vb h2,.vb h3,.vb p,.vb ul,.vb ol,.vb figure{margin:0}
+.vb a{color:inherit;text-decoration:none}
+.vb img{max-width:100%;display:block}
+.vb__eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vb__eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--deep)}
+.vb__h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.vb__h2{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.vb__h3{font-size:clamp(18px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.vb__lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--body)}
+.vb__small{font-size:13px;color:var(--muted)}
+.vb__mark{display:inline-block;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.vb__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;
+padding:0 30px;border-radius:999px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;
+border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.vb__btn:hover{transform:translateY(-1px)}
+.vb__btn--ghost{background:transparent;color:var(--ink)}
+.vb__btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.vb__btn--wide{width:100%}
+.vb__chip{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;
+border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body);background:#fff}
+.vb__chip--on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vb__card{background:#fff;border:1px solid var(--line);border-radius:22px}
+.vb__card--accent{border:2px solid var(--deep)}
+.vb__hr{height:1px;background:var(--line);border:0;margin:0}
+.vb__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--lime);flex:0 0 22px}
+.vb__ico svg{width:12px;height:12px}
+@media (max-width:900px){
+ .vb__h1{font-size:clamp(34px,11vw,52px)}
+ .vb__btn{height:54px;font-size:15px;width:100%}
+ .vb__btn--auto{width:auto}
+}
+
+.vb-ft{border-top:1px solid var(--line);padding:34px 0 46px}
+.vb-ft__grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.vb-ft__brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.vb-ft__cols{display:flex;gap:clamp(24px,4vw,72px);flex-wrap:wrap}
+.vb-ft__col b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.vb-ft__col a{display:block;font-size:14px;color:var(--body);margin-bottom:8px}
+.vb-ft__col a:hover{color:var(--ink)}
+.vb-ft__copy{margin-top:28px;font-size:12.5px;color:var(--muted)}
+</style>
+<footer class="vb vb-ft"><div class="vb__in">
+ <div class="vb-ft__grid">
+  <div><div class="vb-ft__brand"><svg width="30" height="30" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#0B1512"/><path d="M19 27.5V12.5M19 12.5l-5.5 5.5M19 12.5l5.5 5.5" stroke="#C9F24E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>vobratku.ru</div>
+  <div class="vb-ft__copy">Попутные и обратные грузы для тех, кто едет.</div></div>
+  <div class="vb-ft__cols"><div class="vb-ft__col"><b>Сервис</b><a href="#">Как это работает</a><a href="#">Тарифы</a><a href="#">Гарантия</a></div><div class="vb-ft__col"><b>Перевозчикам</b><a href="#">Найти обратку</a><a href="#">Разместить маршрут</a><a href="#">PRO для автопарков</a></div><div class="vb-ft__col"><b>Грузовладельцам</b><a href="#">Разместить груз</a><a href="#">Страхование</a><a href="#">Документы</a></div></div>
+ </div>
+ <div class="vb-ft__copy">© 2026 vobratku.ru · Демонстрационный макет</div>
+</div></footer>
+</body></html>
