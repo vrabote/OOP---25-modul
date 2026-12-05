@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Импорт в Тильду · vobratku.ru</title>
+<style>
+:root{--ink:#0A1F19;--lime:#C9F24E;--sand:#F3EEE3;--line:#DCD4C4;--muted:#66756E}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:36px 22px 80px}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px}
+h2{font-size:22px;margin:38px 0 12px}
+h3{font-size:18px;margin:0}
+p,li{font-size:15.5px}
+.lead{font-size:17.5px;color:#2A463C;max-width:70ch}
+ol{padding-left:20px} ol li{margin-bottom:10px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:16px 18px;font-size:15px;margin:20px 0}
+.note b{display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chip{font-size:13px;text-decoration:none;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.chip:hover{border-color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+.card-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:99px;padding:10px 18px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.done{background:#23703C}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:14px;color:var(--muted)}
+textarea{width:100%;height:180px;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;border:1px solid var(--line);border-radius:8px;padding:10px;background:#FBF9F4;color:#33453E;resize:vertical}
+.imgrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.imgrow figure{margin:0;width:200px}
+.imgrow img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.imgrow figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;word-break:break-all}
+</style></head>
+<body><div class="wrap">
+<h1>Перенос vobratku.ru в Тильду</h1>
+<p class="lead">Каждая секция страницы — самодостаточный HTML-фрагмент со встроенными стилями и без JavaScript.
+Его можно вставить в Zero Block → «Импорт из HTML» и получить редактируемые элементы.</p>
+
+<div class="note"><b>Порядок работы</b>
+1. В Тильде создайте страницу и добавьте Zero Block.<br>
+2. В меню блока (три точки) → «Импорт из HTML» → «Ввести HTML» → вставьте фрагмент ниже.<br>
+3. В окне импорта включите «Уменьшить вложенность групп» и выберите «Добавить как новую группу».<br>
+4. Повторите для каждой секции сверху вниз. Картинки загрузите в Тильду и подмените в блоках.
+</div>
+
+<h2>Что важно знать заранее</h2>
+<ul>
+  <li><b>Шрифт.</b> В Тильде подключите Manrope (Настройки сайта → Шрифты), иначе браузер подставит системный — размеры могут «поехать».</li>
+  <li><b>Изображения.</b> В фрагментах пути относительные (<code>assets/img/…</code>). После импорта загрузите три JPG в Тильду и подмените картинки в блоках.</li>
+  <li><b>JavaScript не импортируется.</b> Раскрывающиеся вопросы работают на нативном <code>&lt;details&gt;</code> — JS не нужен, они продолжат работать.</li>
+  <li><b>Формы.</b> Форма в блоке «Ранний доступ» — обычная разметка. В Тильде замените её на блок формы (BF/ME) и подключите приём заявок.</li>
+  <li><b>Адаптив.</b> В CSS три точки перелома (1080 / 900 / 620 px). При импорте возьмите брейкпоинты со страницы или оставьте стандартные Тильды.</li>
+</ul>
+
+<h2>Изображения</h2>
+<div class="imgrow">
+  <figure><img src="/assets/img/hero-highway.jpg" alt=""><figcaption>assets/img/hero-highway.jpg</figcaption></figure>
+  <figure><img src="/assets/img/driver-cab.jpg" alt=""><figcaption>assets/img/driver-cab.jpg</figcaption></figure>
+  <figure><img src="/assets/img/warehouse.jpg" alt=""><figcaption>assets/img/warehouse.jpg</figcaption></figure>
+</div>
+
+<h2>Секции</h2>
+<div class="chips"><a href="#s-0" class="chip">Главная · Hero</a><a href="#s-1" class="chip">Главная · Проблема</a><a href="#s-2" class="chip">Главная · Что решаем</a><a href="#s-3" class="chip">Главная · Как работает</a><a href="#s-4" class="chip">Главная · Лента рейсов</a><a href="#s-5" class="chip">Главная · Экономика рейса</a><a href="#s-6" class="chip">Главная · Сравнение</a><a href="#s-7" class="chip">Главная · Доверие</a><a href="#s-8" class="chip">Главная · Тарифы</a><a href="#s-9" class="chip">Главная · Отзывы</a><a href="#s-10" class="chip">Главная · FAQ</a><a href="#s-11" class="chip">Главная · CTA</a><a href="#s-12" class="chip">Как это работает · Hero</a><a href="#s-13" class="chip">Как это работает · Поток перевозчика</a><a href="#s-14" class="chip">Как это работает · Поток грузовладельца</a><a href="#s-15" class="chip">Как это работает · Таймлайн</a><a href="#s-16" class="chip">Как это работает · CTA</a><a href="#s-17" class="chip">Перевозчикам · Hero</a><a href="#s-18" class="chip">Перевозчикам · Выгоды</a><a href="#s-19" class="chip">Перевозчикам · Telegram</a><a href="#s-20" class="chip">Перевозчикам · Тарифы-кратко</a><a href="#s-21" class="chip">Перевозчикам · FAQ</a><a href="#s-22" class="chip">Перевозчикам · CTA</a><a href="#s-23" class="chip">Грузовладельцам · Hero</a><a href="#s-24" class="chip">Грузовладельцам · Когда подходит</a><a href="#s-25" class="chip">Грузовладельцам · Экономика</a><a href="#s-26" class="chip">Грузовладельцам · Доверие</a><a href="#s-27" class="chip">Грузовладельцам · FAQ</a><a href="#s-28" class="chip">Грузовладельцам · CTA</a><a href="#s-29" class="chip">Тарифы · Hero</a><a href="#s-30" class="chip">Тарифы · Тарифы</a><a href="#s-31" class="chip">Тарифы · Что входит</a><a href="#s-32" class="chip">Тарифы · Почему так</a><a href="#s-33" class="chip">Тарифы · FAQ</a><a href="#s-34" class="chip">Тарифы · CTA</a><a href="#s-35" class="chip">Гарантия оплаты · Hero</a><a href="#s-36" class="chip">Гарантия оплаты · Как работает</a><a href="#s-37" class="chip">Гарантия оплаты · Условия</a><a href="#s-38" class="chip">Гарантия оплаты · Доверие</a><a href="#s-39" class="chip">Гарантия оплаты · FAQ</a><a href="#s-40" class="chip">Гарантия оплаты · CTA</a></div>
+
+<section class="card" id="s-0">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-0">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-0" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-7-5">
+      <div>
+        <span class="vb-badge"><span class="vb-dot"></span> Попутные грузы по всей России · запуск весной 2026</span>
+        <h1 style="margin-top:22px">Фура едет <em>обратно</em> не пустой</h1>
+        <p class="vb-lead">vobratku.ru сводит водителя, у которого машина освободилась после выгрузки, с грузом, который ждёт на его обратном маршруте. Поиск и размещение — бесплатно навсегда. Забираете груз — он едет с вами, а не с отдельной машиной.</p>
+        <div class="vb-actions">
+          <a class="vb-btn vb-btn--primary vb-btn--lg" href="#start">Найти попутный груз</a>
+          <a class="vb-btn vb-btn--ghost vb-btn--lg" href="gruzovladelcam.html">Отправить груз попутно</a>
+        </div>
+        <div class="vb-hero-meta">
+          <span>✓ Без комиссии за договор</span>
+          <span>✓ Регистрация за 2 минуты</span>
+          <span>✓ Уведомления в Telegram</span>
+        </div>
+      </div>
+      <div class="vb-hero-visual">
+        <div class="vb-hero-photo">
+          <img src="assets/img/hero-highway.jpg" alt="Грузовик с тентом на трассе на рассвете" width="1536" height="1024">
+        </div>
+        <div class="vb-route-card">
+          <div class="vb-route-card-top">
+            <span class="vb-badge vb-badge--outline" style="font-size:12px">Попутный · 78% свободно</span>
+            <span class="vb-route-price">38 500 ₽</span>
+          </div>
+          <div class="vb-route-row">
+            <div class="vb-route-path">
+              <span class="vb-route-pin"></span>
+              <span class="vb-route-line"></span>
+              <span class="vb-route-pin vb-route-pin--end"></span>
+            </div>
+            <div class="vb-route-places">
+              <div>Казань<small>загрузка сегодня, 18:00 · 4 паллеты</small></div>
+              <div>Нижний Новгород<small>выгрузка завтра, до 12:00 · 1,9 т</small></div>
+            </div>
+          </div>
+          <div class="vb-route-foot">
+            <span>Отклонение от маршрута: 14 км</span>
+            <span class="vb-route-save">+6 200 ₽/км к рейсу</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-1">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Проблема</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-1">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-1" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Почему это важно</span>
+      <h2>Каждый третий километр фура едет без груза</h2>
+      <p class="vb-lead">Такова доля порожнего пробега грузовых автомобилей в России по оценкам отраслевых институтов. Дизель, «Платон», зарплата водителя и амортизация в этих километрах не исчезают — они просто не оплачены. Вы платите за них из своей маржи.</p>
+    </div>
+    <div class="vb-stats">
+      <div class="vb-stat">
+        <div class="vb-stat-num">35,3<span>%</span></div>
+        <div class="vb-stat-lbl">порожний пробег грузовиков в РФ (оценка ИЛУЦП)</div>
+      </div>
+      <div class="vb-stat">
+        <div class="vb-stat-num">~15<span> ₽/км</span></div>
+        <div class="vb-stat-lbl">только топливо на порожний километр</div>
+      </div>
+      <div class="vb-stat">
+        <div class="vb-stat-num">5 300<span> ₽</span></div>
+        <div class="vb-stat-lbl">сгорает в обратке на рейсе 700 км туда-обратно</div>
+      </div>
+      <div class="vb-stat">
+        <div class="vb-stat-num">0<span> ₽</span></div>
+        <div class="vb-stat-lbl">стоимость поиска попутного груза на vobratku</div>
+      </div>
+    </div>
+    <p class="vb-note" style="margin-top:22px">Расчёт: 700 км обратного плеча × 15 ₽/км топлива. С учётом «Платона», шин и ТО реальная цена порожнего километра выше — от 22 до 28 ₽.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-2">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Что решаем</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-2">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-2" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Что мы делаем иначе</span>
+      <h2>Не биржа грузов. Поиск по вашему маршруту</h2>
+      <p class="vb-lead">На обычной бирже вы ищете груз в списке из тысяч заявок и сами прикидываете, по пути ли он. Мы начинаем с маршрута машины: показываем только то, что совпадает с обратным плечом, и считаем, сколько лишних километров вы на этом заработаете.</p>
+    </div>
+    <div class="vb-grid vb-g3">
+      <div class="vb-card">
+        <div class="vb-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12h13M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Обратное плечо в основе</h3>
+        <p>Указываете, откуда и куда едете порожняком или с частичной загрузкой — получаете грузы именно на этом отрезке. Не «похожие направления», а ваш реальный маршрут.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+        </div>
+        <h3>Радиус отклонения</h3>
+        <p>Стандартные 20–40 км «крюка» почти никогда не отменяют выгоду. Показываем грузы в коридоре отклонения и сразу отмечаем, если крюк съедает заработок.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Оплата под защитой</h3>
+        <p>Груз доставлен — деньги на счёте сервиса, а не «на честном слове». Гарантия оплаты включается в заявке одной галочкой и стоит 1,5% от фрахта.</p>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-3">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Как работает</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-3">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-3" spellcheck="false"><section class="vb-sect vb-sect--paper" id="how">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Как это работает</span>
+      <h2>Три шага с каждой стороны</h2>
+      <p class="vb-lead">Один и тот же рейс выгоден двоим: перевозчик закрывает обратку, грузовладелец платит за место в машине, которая и так едет в его сторону — обычно на 15–30% дешевле отдельного рейса.</p>
+    </div>
+    <div class="vb-flow">
+      <div class="vb-flow-col vb-flow-col--dark">
+        <span class="vb-badge" style="background:rgba(201,242,78,.16);border-color:transparent;color:#C9F24E">Я перевозчик</span>
+        <h3 style="margin-top:14px">Еду порожняком — ищу груз по пути</h3>
+        <ul class="vb-flow-list">
+          <li><b>01</b><span>Добавляю машину и маршрут: «Москва → Смоленск, свободно 12 т / 60 м³, выезд завтра»</span></li>
+          <li><b>02</b><span>Получаю совпадения: грузы на обратном плече, с крюком до 40 км и ценой за километр</span></li>
+          <li><b>03</b><span>Открываю контакт, договариваюсь напрямую. Первые 5 контактов в сутки — бесплатно</span></li>
+        </ul>
+        <div class="vb-card-foot"><a href="perevozchikam.html" style="color:#C9F24E;font-weight:700">Всё для перевозчика →</a></div>
+      </div>
+      <div class="vb-flow-col">
+        <span class="vb-badge vb-badge--outline">Я грузовладелец</span>
+        <h3 style="margin-top:14px">Нужно отправить — ищу машину, которая уже едет</h3>
+        <ul class="vb-flow-list">
+          <li><b>01</b><span>Публикую груз: вес, объём, адреса, даты. Размещение бесплатно и без модерации в очереди</span></li>
+          <li><b>02</b><span>Вижу машины, которые проезжают мимо: с рейтингом, документами и историей рейсов</span></li>
+          <li><b>03</b><span>Выбираю перевозчика, включаю гарантию оплаты при необходимости</span></li>
+        </ul>
+        <div class="vb-card-foot"><a href="gruzovladelcam.html" style="color:#123127;font-weight:700">Всё для грузовладельца →</a></div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-4">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Лента рейсов</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-4">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (3 КБ)</summary>
+    <textarea id="frag-4" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-5-7" style="gap:48px">
+      <div>
+        <span class="vb-eyebrow">Живая лента</span>
+        <h2>Рейс видно целиком, а не «договорная»</h2>
+        <p class="vb-lead">В каждой карточке — то, что важно на трассе: свободный объём, крюк в километрах, цена за километр и стоимость с учётом обратного плеча. Никаких звонков «уточните у диспетчера».</p>
+        <ul class="vb-checks" style="margin-top:26px">
+          <li>Цена за километр маршрута, а не только общая сумма</li>
+          <li>Свободный объём: паллеты, тонны, погонные метры</li>
+          <li>Крюк от маршрута и время на погрузку/выгрузку</li>
+          <li>Требования к кузову: тент, реф, изотерм, борт</li>
+        </ul>
+      </div>
+      <div class="vb-grid" style="gap:14px">
+        <div class="vb-card vb-card--pad-s vb-card--flat">
+          <div class="vb-route-card-top" style="margin-bottom:10px">
+            <b>Москва → Смоленск</b><span class="vb-route-price" style="font-size:18px">24 000 ₽</span>
+          </div>
+          <div class="vb-note">Тент 82 м³ · 18 т · свободно 4 паллеты · крюк 0 км · загрузка сегодня</div>
+          <div class="vb-card-foot" style="border-top-style:dashed;display:flex;justify-content:space-between;align-items:center">
+            <span class="vb-good" style="color:#23703C;font-weight:700">1 240 ₽/км · выгодно</span>
+            <span class="vb-badge vb-badge--outline" style="font-size:12px">Гарантия оплаты</span>
+          </div>
+        </div>
+        <div class="vb-card vb-card--pad-s vb-card--flat">
+          <div class="vb-route-card-top" style="margin-bottom:10px">
+            <b>Екатеринбург → Тюмень</b><span class="vb-route-price" style="font-size:18px">11 500 ₽</span>
+          </div>
+          <div class="vb-note">Реф · 6 т · свободно 14 м³ · крюк 12 км · загрузка завтра, 9:00</div>
+          <div class="vb-card-foot" style="border-top-style:dashed;display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#23703C;font-weight:700">812 ₽/км · по пути</span>
+            <span class="vb-badge vb-badge--outline" style="font-size:12px">Документы проверены</span>
+          </div>
+        </div>
+        <div class="vb-card vb-card--pad-s vb-card--flat">
+          <div class="vb-route-card-top" style="margin-bottom:10px">
+            <b>Санкт-Петербург → Псков</b><span class="vb-route-price" style="font-size:18px">16 800 ₽</span>
+          </div>
+          <div class="vb-note">Тент 92 м³ · 20 т · свободно 33 м³ · крюк 22 км · загрузка сегодня, 20:00</div>
+          <div class="vb-card-foot" style="border-top-style:dashed;display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#B26A12;font-weight:700">1 012 ₽/км · крюк съедает часть</span>
+            <span class="vb-badge vb-badge--outline" style="font-size:12px">Сборный груз</span>
+          </div>
+        </div>
+        <p class="vb-note">Примеры карточек из демо-ленты. Реальные заявки появятся после запуска сервиса.</p>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-5">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Экономика рейса</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-5">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-5" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g2" style="gap:40px;align-items:center">
+      <div>
+        <span class="vb-eyebrow">Экономика рейса</span>
+        <h2>Один и тот же обратный рейс:<br>с грузом и без</h2>
+        <p class="vb-lead">Пример реальной пропорции для плеча 700 км. Порожний возврат — это чистый минус. Попутный груз даже по ставке ниже рынка превращает минус в плюс.</p>
+      </div>
+      <div class="vb-card vb-card--table">
+        <table class="vb-table" style="min-width:0;font-size:14.5px">
+          <thead>
+            <tr><th>Обратное плечо, 700 км</th><th style="text-align:right">Порожняком</th><th style="text-align:right">С попутным грузом</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Топливо, 15 ₽/км</td><td style="text-align:right">−10 500 ₽</td><td style="text-align:right">−10 500 ₽</td></tr>
+            <tr><td>«Платон» и дорожные</td><td style="text-align:right">−2 100 ₽</td><td style="text-align:right">−2 100 ₽</td></tr>
+            <tr><td>Оплата водителя</td><td style="text-align:right">−6 000 ₽</td><td style="text-align:right">−6 000 ₽</td></tr>
+            <tr><td>Фрахт за попутный груз</td><td style="text-align:right">0 ₽</td><td style="text-align:right;color:#23703C;font-weight:700">+32 000 ₽</td></tr>
+            <tr class="is-us"><td><b>Итог плеча</b></td><td style="text-align:right;color:#A9531B;font-weight:800">−18 600 ₽</td><td style="text-align:right;color:#23703C;font-weight:800">+13 400 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vb-note" style="margin-top:26px;max-width:70ch">Ставки и расходы — иллюстративные, для демонстрации логики. Ставка попутного фрахта обычно на 15–30% ниже отдельного рейса и всё равно выгоднее пустого пробега.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-6">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Сравнение</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-6">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-6" spellcheck="false"><section class="vb-sect vb-sect--sand" id="compare">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">На фоне рынка</span>
+      <h2>Где мы сознательно другие</h2>
+      <p class="vb-lead">Крупные биржи сильны базой и сервисами, но вход платный и интерфейс рассчитан на профессионального логиста. Мы делаем ставку на обратное плечо, бесплатный вход и понятность для водителя, который заходит с телефона на стоянке.</p>
+    </div>
+    <div class="vb-table-wrap">
+      <table class="vb-table">
+        <thead>
+          <tr><th>Критерий</th><th>Крупные биржи (АТИ и аналоги)</th><th>Средние площадки</th><th class="is-us">vobratku.ru</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Вход и просмотр базы</td><td>Регистрация бесплатна, доступ к контактам — по подписке от 1 500–4 000 ₽/мес</td><td>Бесплатно с лимитом контактов</td><td class="is-us"><b>Бесплатно навсегда</b>, 5 контактов в сутки без оплаты</td></tr>
+          <tr><td>Главный сценарий</td><td>Поиск груза вообще, весь рынок</td><td>Биржа заявок</td><td class="is-us"><b>Попутный / обратный груз</b> по вашему маршруту</td></tr>
+          <tr><td>Крюк и цена за км</td><td>Есть, но в платных тарифах</td><td>Частично</td><td class="is-us"><b>В каждой карточке, всегда</b></td></tr>
+          <tr><td>Безопасность сделки</td><td>Проверки, ЭДО, гарантия — отдельные платные модули</td><td>Рейтинг и отзывы</td><td class="is-us">Проверка контрагента + <b>гарантия оплаты 1,5%</b> по желанию</td></tr>
+          <tr><td>Комиссия за договор</td><td>Нет (доход — подписки и сервисы)</td><td>Обычно нет</td><td class="is-us"><b>Нет</b>. Доход — подписки и сервисы вокруг рейса</td></tr>
+          <tr><td>Уведомления</td><td>Приложение, SMS, e-mail</td><td>Приложение, SMS</td><td class="is-us">Telegram-бот по вашим направлениям, <b>бесплатно</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vb-note" style="margin-top:16px">Сравнение по публично доступным тарифам и описаниям сервисов на декабрь 2025 года. Детальный разбор рынка и финансовая модель — в папке проекта <code>vobratku/research</code> и <code>vobratku/finmodel</code>.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-7">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Доверие</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-7">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-7" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-5-7" style="gap:56px">
+      <div>
+        <span class="vb-eyebrow">Доверие</span>
+        <h2>Договорились с незнакомцем — и не пожалели</h2>
+        <p class="vb-lead">Главный барьер попутных грузов — не поиск, а «а вдруг не заплатят» и «а вдруг груз не тот». Поэтому проверка и защита оплаты встроены в продукт, а не продаются отдельным модулем за 7 000 ₽ в месяц.</p>
+        <div class="vb-actions" style="margin-top:28px">
+          <a class="vb-btn vb-btn--primary" href="garantiya.html">Как работает гарантия</a>
+        </div>
+      </div>
+      <div class="vb-grid vb-g2" style="gap:14px">
+        <div class="vb-card"><h4>Проверка ИНН</h4><p class="vb-note" style="margin:0">Компания, ИП и водитель сверяются с реестрами. Красный флаг — не показываем.</p></div>
+        <div class="vb-card"><h4>Проверка машины</h4><p class="vb-note" style="margin:0">Госномер, тип кузова и грузоподъёмность — в карточке, а не на словах.</p></div>
+        <div class="vb-card"><h4>История рейсов</h4><p class="vb-note" style="margin:0">Сколько рейсов закрыто, сколько отменено, средняя оценка после выгрузки.</p></div>
+        <div class="vb-card"><h4>Спор — не ваша проблема</h4><p class="vb-note" style="margin:0">Повреждение или простой: заявка уходит в разбор, деньги держатся на счёте сервиса.</p></div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-8">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Тарифы</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-8">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-8" spellcheck="false"><section class="vb-sect vb-sect--paper" id="pricing">
+  <div class="vb-wrap">
+    <div class="vb-sect-head vb-sect-head--center">
+      <span class="vb-eyebrow">Тарифы</span>
+      <h2>Бесплатно — это действительно бесплатно</h2>
+      <p class="vb-lead">Никакой комиссии с рейса. Платите только если ездите много и хотите без лимитов по контактам или защиту оплаты.</p>
+    </div>
+    <div class="vb-prices">
+      <div class="vb-price">
+        <div class="vb-price-tag">Старт</div>
+        <div class="vb-price-sum">0 ₽<small> / навсегда</small></div>
+        <div class="vb-price-sub">Для разовых рейсов и первых попутных загрузок</div>
+        <ul class="vb-price-feats">
+          <li>Размещение грузов и маршрутов без лимита</li>
+          <li>Поиск и фильтры по маршруту и крюку</li>
+          <li>5 контактов в сутки</li>
+          <li>Telegram-уведомления по 2 направлениям</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--ghost vb-btn--block" href="#start">Начать бесплатно</a></div>
+      </div>
+      <div class="vb-price vb-price--featured">
+        <div class="vb-price-tag">Водитель</div>
+        <div class="vb-price-sum">590 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">Для водителя-одиночки и небольшого ИП — самый популярный</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Старта»</li>
+          <li>Безлимит контактов и откликов</li>
+          <li>Неограниченные направления в боте</li>
+          <li>Приоритет в подборе обратных грузов</li>
+          <li>Ускоренная выплата по гарантии</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--primary vb-btn--block" href="#start">Подключить</a></div>
+      </div>
+      <div class="vb-price">
+        <div class="vb-price-tag">Автопарк / экспедитор</div>
+        <div class="vb-price-sum">2 490 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">До 10 машин, несколько пользователей, выгрузка в таблицы</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Водителя»</li>
+          <li>До 10 машин и 5 сотрудников</li>
+          <li>Пакетный подбор обратных загрузок на парк</li>
+          <li>Экспорт заявок и API-доступ</li>
+          <li>Персональный менеджер</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--dark vb-btn--block" href="#start">Обсудить</a></div>
+      </div>
+    </div>
+    <p class="vb-note" style="text-align:center;margin-top:26px">Гарантия оплаты — 1,5% от фрахта, только если вы её включили. Страхование груза — от 420 ₽ за рейс.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-9">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>Отзывы</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-9">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-9" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Проверка гипотез</span>
+      <h2>Что говорят те, кто ездит</h2>
+      <p class="vb-lead">Цитаты собраны на глубинных интервью с перевозчиками и логистами при подготовке продукта.</p>
+    </div>
+    <div class="vb-grid vb-g3">
+      <div class="vb-quote">
+        <div class="vb-stars">★★★★★</div>
+        <p>«Мне не нужна ещё одна биржа за 4 тысячи в месяц. Мне нужно в 19:00 знать, что завтра я не поеду из Смоленска пустым. Пять контактов в день мне хватает с головой».</p>
+        <div class="vb-quote-who"><span class="vb-avatar">АС</span><div><b>Алексей, ИП</b><span>2 машины, Смоленск · интервью</span></div></div>
+      </div>
+      <div class="vb-quote">
+        <div class="vb-stars">★★★★★</div>
+        <p>«Самое ценное — цена за километр и крюк. Раньше я в блокноте считал, стоит ли отклоняться на 30 км. Теперь это просто видно в карточке».</p>
+        <div class="vb-quote-who"><span class="vb-avatar">МК</span><div><b>Михаил, водитель</b><span>Тягач-тент, рейсы Москва — Поволжье</span></div></div>
+      </div>
+      <div class="vb-quote">
+        <div class="vb-stars">★★★★★</div>
+        <p>«Отправляю 2–3 паллеты в неделю в соседнюю область. Отдельную машину брать дорого, а попутно — нормально по срокам и в два раза дешевле».</p>
+        <div class="vb-quote-who"><span class="vb-avatar">ЕВ</span><div><b>Елена, владелец магазина</b><span>Грузовладелец, Калуга</span></div></div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-10">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>FAQ</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-10">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-10" spellcheck="false"><section class="vb-sect vb-sect--paper" id="faq">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Вопросы</span>
+      <h2>Коротко о главном</h2>
+    </div>
+    <div class="vb-faq">
+      <details open>
+        <summary>Сервис правда бесплатный?</summary>
+        <div class="vb-faq-body"><p>Да. Размещение грузов и маршрутов, поиск и фильтры, а также 5 раскрытий контакта в сутки — бесплатно и без срока. Мы не берём комиссию с рейса. Платить нужно только за безлимит контактов, уведомления по многим направлениям, автопарковые функции и за гарантию оплаты — и то по желанию.</p></div>
+      </details>
+      <details>
+        <summary>Чем вы отличаетесь от крупной биржи грузов?</summary>
+        <div class="vb-faq-body"><p>Биржа отвечает на вопрос «какие грузы есть на рынке». Мы отвечаем на вопрос «чем загрузить мою обратку». Поэтому в центре продукта — маршрут машины, радиус отклонения и цена за километр, а не список из тысяч заявок. И вход у нас бесплатный, без подписки за доступ к контактам.</p></div>
+      </details>
+      <details>
+        <summary>Кто отвечает, если груз пришёл повреждённым?</summary>
+        <div class="vb-faq-body"><p>Если в заявке включена гарантия оплаты, деньги хранятся на счёте сервиса до подтверждения выгрузки. При споре заявка уходит в разбор с фото и документами, а выплата приостанавливается до решения. Мы не страховщик: страхование груза оформляется отдельно, от 420 ₽ за рейс, и включается в заявке.</p></div>
+      </details>
+      <details>
+        <summary>Как быстро находится попутный груз?</summary>
+        <div class="vb-faq-body"><p>На популярных направлениях — в течение нескольких часов: на магистральных плечах заявок много. На редких направлениях и в удалённых районах может уйти до суток. Чтобы не искать вручную, подпишитесь на направление в Telegram-боте — придёт, как только появится подходящий груз.</p></div>
+      </details>
+      <details>
+        <summary>Можно ли оформить документы через сервис?</summary>
+        <div class="vb-faq-body"><p>Да, базовая транспортная накладная формируется в заявке, если обе стороны работают через гарантию оплаты. Полноценный ЭДО с ЭЦП — на этапе подключения, это следующий шаг после запуска.</p></div>
+      </details>
+      <details>
+        <summary>Вы работаете по всей России?</summary>
+        <div class="vb-faq-body"><p>Запускаемся на магистральных коридорах европейской части (Москва, Санкт-Петербург, Поволжье, Урал, Юг), дальше — Сибирь и СНГ. Список активных направлений публикуем в боте и на этой странице.</p></div>
+      </details>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-11">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Главная</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-11">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/index.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-11" spellcheck="false"><section class="vb-sect vb-sect--sand" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div>
+          <span class="vb-eyebrow">Ранний доступ</span>
+          <h2>Пусть обратка работает на вас</h2>
+          <p class="vb-lead">Оставьте контакт — пригласим в закрытую бету, дадим безлимит контактов на 3 месяца и поможем настроить бота под ваши направления.</p>
+          <ul class="vb-checks" style="margin-top:22px;color:#D7E3DD">
+            <li>Первый месяц без ограничений</li>
+            <li>Приоритет в подборе обратных грузов</li>
+            <li>Ответим в течение рабочего дня</li>
+          </ul>
+        </div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field">
+            <label for="f-name">Как вас зовут</label>
+            <input class="vb-input" id="f-name" name="name" type="text" placeholder="Алексей" autocomplete="name">
+          </div>
+          <div class="vb-field">
+            <label for="f-phone">Телефон или Telegram</label>
+            <input class="vb-input" id="f-phone" name="contact" type="text" placeholder="+7 900 000-00-00" autocomplete="tel">
+          </div>
+          <div class="vb-field">
+            <label for="f-who">Кто вы</label>
+            <select class="vb-input" id="f-who" name="role">
+              <option>Перевозчик / водитель</option>
+              <option>Автопарк или экспедитор</option>
+              <option>Грузовладелец</option>
+            </select>
+          </div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Хочу в бету</button>
+          <p class="vb-form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Демо-форма: в Тильде подключите приём заявок к своей форме.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-12">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Как это работает</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-12">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/kak-rabotaet.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-12" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <span class="vb-eyebrow">Как это работает</span>
+    <h1 style="max-width:20ch">От «машина освободилась» до груза на борту — за вечер</h1>
+    <p class="vb-lead" style="margin:22px 0 0">Два сценария на одной платформе. Ниже — пошагово, с тем, что видит каждая сторона, и с тем, сколько это стоит.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-13">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Как это работает</div>
+      <h3>Поток перевозчика</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-13">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/kak-rabotaet.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-13" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Сценарий 1</span>
+      <h2>Я перевозчик: ищу груз на обратное плечо</h2>
+      <p class="vb-lead">Всё начинается не с поиска груза, а с маршрута. Вы сообщаете, где разгрузитесь и к какому сроку планируете вернуться — дальше система ищет грузы в коридоре этого маршрута.</p>
+    </div>
+    <div class="vb-grid vb-g3">
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">1</span>
+        <div><h3 style="font-size:20px">Добавьте машину</h3><p style="margin:0">Тип кузова, тоннаж, объём, госномер. Одна карточка — один раз, дальше меняется только маршрут. Проверка ИНН и номера занимает пару минут и делается один раз.</p></div>
+      </div>
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">2</span>
+        <div><h3 style="font-size:20px">Укажите маршрут</h3><p style="margin:0">«Смоленск → Москва, свободно 12 т / 60 м³, крюк до 40 км, готов с сегодняшнего вечера». Маршрут можно указать один раз — бот будет держать его, пока вы не скажете «занят».</p></div>
+      </div>
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">3</span>
+        <div><h3 style="font-size:20px">Выберите совпадение</h3><p style="margin:0">Список отсортирован по выгоде: цена за километр, крюк, время простоя на погрузке. Сравнивайте не «договорную», а конкретную сумму и лишние километры.</p></div>
+      </div>
+    </div>
+    <div class="vb-split-line"></div>
+    <div class="vb-grid vb-g2" style="align-items:start;gap:36px">
+      <div>
+        <h3>Что вы получаете в интерфейсе</h3>
+        <ul class="vb-checks">
+          <li>Совпадения только по вашему направлению и коридору отклонения</li>
+          <li>Цену за километр и расчёт «сколько я реально заработаю на этом плече»</li>
+          <li>Свободный объём с учётом уже загруженного (догруз, сборный груз)</li>
+          <li>Требования к документам до звонка: ТТН, доверенность, печать</li>
+          <li>Пометку, что груз готов к выгрузке без очереди и доплат</li>
+        </ul>
+      </div>
+      <div class="vb-card">
+        <h4 style="margin-bottom:16px">Уведомления без ручного поиска</h4>
+        <p>Telegram-бот присылает новые грузы по вашим направлениям, когда вы за рулём. На бесплатном тарифе — 2 направления, на «Водителе» — без ограничений.</p>
+        <ul class="vb-checks" style="margin-top:16px">
+          <li>Фильтр по кузову и тоннажу</li>
+          <li>«Только выгодные» — с положительным крюком</li>
+          <li>Молчит ночью, если включить «не будить»</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-14">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Как это работает</div>
+      <h3>Поток грузовладельца</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-14">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/kak-rabotaet.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-14" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Сценарий 2</span>
+      <h2>Я грузовладелец: отправляю груз попутно</h2>
+      <p class="vb-lead">«Попутно» не значит «как получится». Сроки, температура и хрупкость фиксируются в заявке, а перевозчик видит их до того, как откликнется.</p>
+    </div>
+    <div class="vb-grid vb-g3">
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">1</span>
+        <div><h3 style="font-size:20px">Опишите груз</h3><p style="margin:0">Вес, объём, паллеты, адреса и время. Чем точнее — тем меньше «уточните по телефону» и тем выше шанс, что откликнутся с первого раза.</p></div>
+      </div>
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">2</span>
+        <div><h3 style="font-size:20px">Смотрите, кто едет</h3><p style="margin:0">Не только отклики: видно машины, которые проезжают мимо. Рейтинг, документы, история рейсов и отзывы после каждой выгрузки.</p></div>
+      </div>
+      <div class="vb-card vb-num-card">
+        <span class="vb-num">3</span>
+        <div><h3 style="font-size:20px">Включите защиту</h3><p style="margin:0">Гарантия оплаты — 1,5% от фрахта: деньги на счёте сервиса до подтверждения выгрузки. Или работайте напрямую, если перевозчик вам уже знаком.</p></div>
+      </div>
+    </div>
+    <div class="vb-aside" style="margin-top:40px;max-width:74ch">Попутная отправка обычно дешевле отдельной машины на 15–30%: перевозчик уже едет в вашу сторону, и вы платите за место, а не за весь рейс. Ограничение — сроки: если нужна доставка «к 9:00», попутный вариант может не подойти.</div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-15">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Как это работает</div>
+      <h3>Таймлайн</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-15">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/kak-rabotaet.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-15" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Пример</span>
+      <h2>Один вечер одной машины</h2>
+    </div>
+    <div class="vb-steps">
+      <div class="vb-step"><h4>17:40 — выгрузка</h4><p>Машина встала под разгрузку в Смоленске. Водитель открывает бота: «свободен с 19:00, еду в Москву».</p></div>
+      <div class="vb-step"><h4>18:05 — совпадение</h4><p>Появляется груз: 4 паллеты, Смоленск → Москва, загрузка сегодня до 21:00, 24 000 ₽, крюк 0 км.</p></div>
+      <div class="vb-step"><h4>18:12 — договорённость</h4><p>Контакт раскрыт, стороны созвонились в чате. Гарантия оплаты включена: 1,5% от фрахта.</p></div>
+      <div class="vb-step"><h4>19:30 — загрузка</h4><p>Паллеты на борту, фото в заявке, грузовладелец видит статус. Обратка перестала быть пустой.</p></div>
+      <div class="vb-step"><h4>Утро — выгрузка</h4><p>Подтверждение выгрузки, деньги разблокируются, обе стороны получают оценку и историю рейса.</p></div>
+      <div class="vb-step"><h4>Дальше — повтор</h4><p>Маршрут сохранён. В следующий раз бот сам пришлёт совпадения на это плечо.</p></div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-16">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Как это работает</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-16">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/kak-rabotaet.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-16" spellcheck="false"><section class="vb-sect vb-sect--sand" id="start">
+  <div class="vb-wrap vb-grid vb-g2" style="gap:32px">
+    <div class="vb-card" style="padding:40px">
+      <span class="vb-badge vb-badge--outline">Перевозчикам</span>
+      <h3 style="margin-top:16px">Начните с бесплатного тарифа</h3>
+      <p>Пять контактов в сутки, неограниченные маршруты и бот на два направления. Подписка понадобится, когда поедете часто.</p>
+      <a class="vb-btn vb-btn--primary" href="perevozchikam.html">Мне как перевозчику</a>
+    </div>
+    <div class="vb-card" style="padding:40px">
+      <span class="vb-badge vb-badge--outline">Грузовладельцам</span>
+      <h3 style="margin-top:16px">Разместите груз бесплатно</h3>
+      <p>Отклики от машин, которые уже едут в вашу сторону, и защита оплаты, если перевозчик новый.</p>
+      <a class="vb-btn vb-btn--dark" href="gruzovladelcam.html">Мне как грузовладельцу</a>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-17">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-17">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-17" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-7-5">
+      <div>
+        <span class="vb-badge"><span class="vb-dot"></span> 5 контактов в сутки бесплатно · без комиссии</span>
+        <h1 style="margin-top:22px;max-width:16ch">Обратка, которая платит за себя</h1>
+        <p class="vb-lead">Вы не ищете «какой-нибудь груз». Вы загружаете плечо, на котором едете домой. Фильтры по крюку, кузову и цене за километр — сразу, без подписки.</p>
+        <div class="vb-actions">
+          <a class="vb-btn vb-btn--primary vb-btn--lg" href="#telegram">Подключить Telegram-бота</a>
+          <a class="vb-btn vb-btn--ghost vb-btn--lg" href="tarify.html">Сравнить тарифы</a>
+        </div>
+        <div class="vb-hero-meta">
+          <span>✓ Регистрация 2 минуты</span>
+          <span>✓ Без обязательной подписки</span>
+          <span>✓ Гарантия оплаты по желанию</span>
+        </div>
+      </div>
+      <div class="vb-hero-visual">
+        <div class="vb-hero-photo" style="aspect-ratio:4/3.6">
+          <img src="assets/img/driver-cab.jpg" alt="Водитель грузовика смотрит на телефон в кабине" width="1536" height="1024">
+        </div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-18">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>Выгоды</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-18">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (3 КБ)</summary>
+    <textarea id="frag-18" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Что важно в дороге</span>
+      <h2>Сделано для телефона на стоянке</h2>
+      <p class="vb-lead">Крупные биржи рассчитаны на логиста за компьютером. Нам важно, чтобы водитель за две минуты понял, стоит ли брать груз, — даже с плохим интернетом.</p>
+    </div>
+    <div class="vb-grid vb-g3">
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3>Крюк в километрах</h3>
+        <p>Видно, сколько лишних километров до загрузки и от выгрузки. Если крюк съедает заработок — карточка так и помечена.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17V8h11v9M14 11h4l3 3v3h-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18" r="2" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3>Догруз и сборные</h3>
+        <p>Указываете свободный объём — получаете и частичные грузы. Четыре паллеты по пути лучше, чем ноль.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l3 3v15H6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Документы до звонка</h3>
+        <p>ТТН, доверенность, фото груза — в карточке. Меньше «мы договаривались иначе» на выгрузке.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Оплата не «через месяц»</h3>
+        <p>Гарантия оплаты: деньги на счёте сервиса до подтверждения выгрузки. Разблокировка — в течение рабочего дня.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Никаких «договорных»</h3>
+        <p>Цена в карточке — та, о которой договорились. Изменение ставки после загрузки помечается в профиле заказчика.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Репутация работает на вас</h3>
+        <p>Закрытые рейсы и оценки поднимают вас в подборе. Постоянные заказчики возвращаются сами.</p>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-19">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>Telegram</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-19">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-19" spellcheck="false"><section class="vb-sect vb-sect--paper" id="telegram">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g2" style="gap:44px;align-items:center">
+      <div>
+        <span class="vb-eyebrow">Telegram-бот</span>
+        <h2>Груз приходит сам, пока вы за рулём</h2>
+        <p class="vb-lead">Не нужно каждый час обновлять список. Один раз настраиваете направления — бот присылает только то, что подходит под вашу машину и коридор отклонения.</p>
+        <ul class="vb-checks" style="margin-top:24px">
+          <li>Направления и кузов — один раз, дальше молчание до совпадения</li>
+          <li>Бесплатно 2 направления, на «Водителе» — без ограничений</li>
+          <li>Кнопки «беру» и «не моё» — обучение подбору</li>
+          <li>Уведомление о новых заявках на ваши сохранённые маршруты</li>
+        </ul>
+        <div class="vb-actions" style="margin-top:28px">
+          <a class="vb-btn vb-btn--primary" href="#start">Подключить в бете</a>
+          <a class="vb-btn vb-btn--ghost" href="kak-rabotaet.html">Как всё устроено</a>
+        </div>
+      </div>
+      <div class="vb-card vb-card--flat" style="background:var(--sand);border-radius:var(--r-l);padding:26px">
+        <div class="vb-note" style="font-weight:700;color:var(--ink);margin-bottom:14px">vobratku · бот</div>
+        <div class="vb-card" style="padding:16px 18px;margin-bottom:12px;border-radius:14px;font-size:15px">
+          <b>Новый попутный груз</b><br>
+          <span style="color:var(--muted)">Москва → Смоленск · сегодня 20:00</span><br>
+          4 паллеты · 1,9 т · крюк 0 км<br>
+          <b style="color:#23703C">24 000 ₽ · 1 240 ₽/км</b>
+        </div>
+        <div class="vb-card" style="padding:16px 18px;border-radius:14px;font-size:15px">
+          <b>Новый попутный груз</b><br>
+          <span style="color:var(--muted)">Можайск → Вязьма · завтра 09:00</span><br>
+          2 паллеты · 0,7 т · крюк 18 км<br>
+          <b style="color:#23703C">9 400 ₽ · 940 ₽/км</b>
+        </div>
+        <div class="vb-actions" style="margin-top:16px;gap:8px">
+          <span class="vb-btn vb-btn--dark vb-btn--sm" style="flex:1">Беру</span>
+          <span class="vb-btn vb-btn--ghost vb-btn--sm" style="flex:1">Не моё</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-20">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>Тарифы-кратко</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-20">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-20" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Сколько стоит</span>
+      <h2>Сначала бесплатно. Платите, когда поедете часто</h2>
+    </div>
+    <div class="vb-stats">
+      <div class="vb-stat"><div class="vb-stat-num">0<span> ₽</span></div><div class="vb-stat-lbl">старт: 5 контактов в сутки, без срока</div></div>
+      <div class="vb-stat"><div class="vb-stat-num">590<span> ₽/мес</span></div><div class="vb-stat-lbl">безлимит контактов для водителя-одиночки</div></div>
+      <div class="vb-stat"><div class="vb-stat-num">0<span>%</span></div><div class="vb-stat-lbl">комиссия с рейса</div></div>
+      <div class="vb-stat"><div class="vb-stat-num">1,5<span>%</span></div><div class="vb-stat-lbl">гарантия оплаты, только по желанию</div></div>
+    </div>
+    <div class="vb-actions" style="margin-top:30px">
+      <a class="vb-btn vb-btn--primary" href="tarify.html">Все тарифы</a>
+      <a class="vb-btn vb-btn--ghost" href="garantiya.html">Про гарантию оплаты</a>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-21">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>FAQ</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-21">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-21" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Вопросы перевозчиков</span><h2>Что спрашивают чаще всего</h2></div>
+    <div class="vb-faq">
+      <details open><summary>Обязательно ли покупать подписку?</summary><div class="vb-faq-body"><p>Нет. Бесплатный тариф бессрочный: неограниченные маршруты, поиск, фильтры и 5 раскрытий контакта в сутки. Если поездок много и пяти контактов не хватает — берёте «Водителя» за 590 ₽ в месяц.</p></div></details>
+      <details><summary>Берёте ли вы процент с рейса?</summary><div class="vb-faq-body"><p>Нет. Мы не участвуем в расчёте между вами и заказчиком и не берём комиссию с фрахта. Единственный процент в сервисе — гарантия оплаты, 1,5%, и только если вы её включили.</p></div></details>
+      <details><summary>Как считается крюк?</summary><div class="vb-faq-body"><p>От точки вашего маршрута до адреса погрузки и обратно к маршруту, плюс отклонение до выгрузки. Если суммарно крюк больше 40 км, мы помечаем его как «съедает часть заработка» — вы решаете сами.</p></div></details>
+      <details><summary>Могу ли я работать как ИП и самозанятый?</summary><div class="vb-faq-body"><p>Да. Сервис не является перевозчиком и не требует трудовых отношений. Проверяем ИНН и статус — ИП и самозанятые допускаются на общих условиях, с учётом ограничений заказчика по НДС.</p></div></details>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-22">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Перевозчикам</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-22">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/perevozchikam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-22" spellcheck="false"><section class="vb-sect vb-sect--sand" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div>
+          <h2>Ваша следующая обратка уже есть</h2>
+          <p class="vb-lead">Оставьте контакт — включим в закрытую бету и настроим направления под ваш маршрут.</p>
+        </div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field"><label for="p-name">Имя</label><input class="vb-input" id="p-name" name="name" type="text" placeholder="Алексей"></div>
+          <div class="vb-field"><label for="p-phone">Телефон или Telegram</label><input class="vb-input" id="p-phone" name="contact" type="text" placeholder="@alexey или +7 900 000-00-00"></div>
+          <div class="vb-field"><label for="p-route">Ваше направление</label><input class="vb-input" id="p-route" name="route" type="text" placeholder="Смоленск — Москва"></div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Хочу в бету</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-23">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-23">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-23" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-7-5">
+      <div>
+        <span class="vb-badge"><span class="vb-dot"></span> Размещение груза бесплатно</span>
+        <h1 style="margin-top:22px;max-width:16ch">Машина уже едет в вашу сторону</h1>
+        <p class="vb-lead">Паллета, поддон, полфуры или полноценный рейс — отправляйте попутно и платите за место, а не за отдельную машину. Обычно на 15–30% дешевле.</p>
+        <div class="vb-actions">
+          <a class="vb-btn vb-btn--primary vb-btn--lg" href="#start">Разместить груз</a>
+          <a class="vb-btn vb-btn--ghost vb-btn--lg" href="kak-rabotaet.html">Как это работает</a>
+        </div>
+        <div class="vb-hero-meta">
+          <span>✓ Бесплатно и без лимита заявок</span>
+          <span>✓ Проверенные перевозчики</span>
+          <span>✓ Оплата под защитой</span>
+        </div>
+      </div>
+      <div class="vb-hero-visual">
+        <div class="vb-hero-photo" style="aspect-ratio:4/3.6">
+          <img src="assets/img/warehouse.jpg" alt="Сотрудник склада с планшетом у паллет с грузом" width="1536" height="1024">
+        </div>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-24">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>Когда подходит</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-24">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-24" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Когда это выгодно</span>
+      <h2>Попутно — не значит «наугад»</h2>
+      <p class="vb-lead">Мы честно говорим, когда попутный вариант выгоден, а когда лучше брать отдельную машину. Ниже — типовые случаи.</p>
+    </div>
+    <div class="vb-grid vb-g2" style="gap:24px">
+      <div class="vb-card">
+        <span class="vb-badge" style="margin-bottom:16px">Подходит</span>
+        <h3>Регулярные небольшие отправки</h3>
+        <p>2–5 паллет в соседнюю область каждую неделю. Отдельная машина — переплата, сборный груз с перегрузкой на терминале — лишние риски. Попутная машина забирает прямо со склада.</p>
+        <ul class="vb-checks">
+          <li>Срок «в течение 1–2 дней» вас устраивает</li>
+          <li>Груз не требует отдельного температурного режима</li>
+          <li>Готовы к самовыгрузке на месте</li>
+        </ul>
+      </div>
+      <div class="vb-card">
+        <span class="vb-badge vb-badge--outline" style="margin-bottom:16px;border-color:#E2C08A;color:#8A5A16;background:rgba(230,162,60,.12)">Лучше отдельным рейсом</span>
+        <h3>Жёсткие сроки и спецрежим</h3>
+        <p>Если нужна доставка «к 9:00» или строгий температурный коридор, попутный рейс может не подойти: машина подстраивается под чужой маршрут. В этом случае честнее взять отдельную машину.</p>
+        <ul class="vb-checks vb-checks--x">
+          <li>Окно доставки меньше 4 часов</li>
+          <li>Нужна погрузка/выгрузка силами перевозчика</li>
+          <li>Груз требует сопровождения или охраны</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-25">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>Экономика</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-25">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-25" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g2" style="gap:44px;align-items:center">
+      <div>
+        <span class="vb-eyebrow">Сравнение стоимости</span>
+        <h2>Сколько стоит отправить 4 паллеты</h2>
+        <p class="vb-lead">Плечо Казань — Нижний Новгород, 400 км. Один и тот же груз, три способа.</p>
+        <p class="vb-note">Значения — ориентировочные рыночные диапазоны для примера. Итоговая цена зависит от сезона, типа груза и адресов.</p>
+      </div>
+      <div class="vb-card vb-card--table">
+        <table class="vb-table" style="min-width:0;font-size:14.5px">
+          <thead><tr><th>Способ</th><th style="text-align:right">Цена</th><th style="text-align:right">Срок</th></tr></thead>
+          <tbody>
+            <tr><td>Отдельная машина</td><td style="text-align:right">22 000–28 000 ₽</td><td style="text-align:right">по договорённости</td></tr>
+            <tr><td>Сборный груз через терминал</td><td style="text-align:right">9 000–13 000 ₽</td><td style="text-align:right">2–4 дня</td></tr>
+            <tr class="is-us"><td><b>Попутный груз</b></td><td style="text-align:right"><b>7 000–10 000 ₽</b></td><td style="text-align:right">1–2 дня</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-26">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>Доверие</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-26">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-26" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Безопасность</span>
+      <h2>Кого вы пускаете на свой склад</h2>
+      <p class="vb-lead">Попутный перевозчик — это незнакомый человек с машиной. Поэтому проверка встроена в карточку и не продаётся отдельно.</p>
+    </div>
+    <div class="vb-grid vb-g4">
+      <div class="vb-card"><h4>ИНН и статус</h4><p class="vb-note" style="margin:0">Сверка с реестрами, красные флаги скрывают профиль до разбора.</p></div>
+      <div class="vb-card"><h4>Машина и водитель</h4><p class="vb-note" style="margin:0">Госномер, кузов, грузоподъёмность и водитель — в карточке заявки.</p></div>
+      <div class="vb-card"><h4>История и отзывы</h4><p class="vb-note" style="margin:0">Только после закрытых рейсов — без «накрутки» от несостоявшихся сделок.</p></div>
+      <div class="vb-card"><h4>Гарантия оплаты</h4><p class="vb-note" style="margin:0">Деньги у сервиса до подтверждения выгрузки. 1,5% от фрахта.</p></div>
+    </div>
+    <div class="vb-actions" style="margin-top:30px"><a class="vb-btn vb-btn--primary" href="garantiya.html">Подробнее о гарантии</a></div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-27">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>FAQ</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-27">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-27" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Вопросы грузовладельцев</span><h2>Что важно знать до первой отправки</h2></div>
+    <div class="vb-faq">
+      <details open><summary>Публикация груза действительно бесплатна?</summary><div class="vb-faq-body"><p>Да, без лимита заявок и без подписки. Вы платите только за саму перевозку напрямую перевозчику и, по желанию, 1,5% за гарантию оплаты.</p></div></details>
+      <details><summary>Кто отвечает за груз в пути?</summary><div class="vb-faq-body"><p>Ответственность за сохранность груза несёт перевозчик в рамках договора перевозки. Сервис обеспечивает проверку контрагента, фиксацию условий в заявке и удержание оплаты до подтверждения выгрузки, а также помогает в разборе спора. Дополнительно можно оформить страхование груза от 420 ₽ за рейс.</p></div></details>
+      <details><summary>Что если машина не приехала?</summary><div class="vb-faq-body"><p>Отмена без предупреждения фиксируется в профиле перевозчика и снижает его позицию в подборе. Если оплата шла через гарантию, деньги вам возвращаются полностью. Для срочных случаев держите план «Б»: на бирже обычно есть несколько машин на направлении.</p></div></details>
+      <details><summary>Можно ли отправлять опасные или температурные грузы?</summary><div class="vb-faq-body"><p>Температурные — да, через фильтр «реф/изотерм», с указанием коридора. Опасные грузы классов ADR на старте не поддерживаем: для них нужны отдельные допуски и сопровождение.</p></div></details>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-28">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Грузовладельцам</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-28">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/gruzovladelcam.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-28" spellcheck="false"><section class="vb-sect vb-sect--paper" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div>
+          <h2>Опишите груз — машины найдутся</h2>
+          <p class="vb-lead">Оставьте заявку на ранний доступ. Поможем с первой отправкой и подскажем, когда попутный вариант выгоднее отдельного рейса.</p>
+        </div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field"><label for="g-name">Компания или имя</label><input class="vb-input" id="g-name" name="name" type="text" placeholder="ООО «Ромашка»"></div>
+          <div class="vb-field"><label for="g-phone">Телефон или e-mail</label><input class="vb-input" id="g-phone" name="contact" type="text" placeholder="+7 900 000-00-00"></div>
+          <div class="vb-field"><label for="g-route">Направление и груз</label><input class="vb-input" id="g-route" name="route" type="text" placeholder="Казань — Н. Новгород, 4 паллеты"></div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-29">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-29">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-29" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <span class="vb-eyebrow">Тарифы</span>
+    <h1 style="max-width:18ch">Бесплатно — это не триал</h1>
+    <p class="vb-lead" style="margin:22px 0 0;max-width:56ch">Просмотр, размещение и пять контактов в сутки не требуют оплаты и не заканчиваются через 14 дней. Платные тарифы снимают лимиты у тех, кто ездит постоянно.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-30">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>Тарифы</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-30">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (2 КБ)</summary>
+    <textarea id="frag-30" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-prices">
+      <div class="vb-price">
+        <div class="vb-price-tag">Старт</div>
+        <div class="vb-price-sum">0 ₽<small> / навсегда</small></div>
+        <div class="vb-price-sub">Разовые рейсы и знакомство с сервисом</div>
+        <ul class="vb-price-feats">
+          <li>Размещение грузов и маршрутов без лимита</li>
+          <li>Поиск и фильтры: направление, кузов, крюк</li>
+          <li>5 контактов в сутки</li>
+          <li>Telegram-бот: 2 направления</li>
+          <li>Проверка контрагента при просмотре</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--ghost vb-btn--block" href="#start">Начать бесплатно</a></div>
+      </div>
+      <div class="vb-price vb-price--featured">
+        <div class="vb-price-tag">Водитель</div>
+        <div class="vb-price-sum">590 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">Для водителя-одиночки и небольшого ИП</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Старта»</li>
+          <li>Безлимит контактов и откликов</li>
+          <li>Безлимит направлений в боте</li>
+          <li>Приоритет в подборе обратных грузов</li>
+          <li>Ускоренная выплата по гарантии</li>
+          <li>Скидка при оплате за год: 5 900 ₽</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--primary vb-btn--block" href="#start">Подключить</a></div>
+      </div>
+      <div class="vb-price">
+        <div class="vb-price-tag">Автопарк / экспедитор</div>
+        <div class="vb-price-sum">2 490 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">До 10 машин и несколько пользователей</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Водителя»</li>
+          <li>До 10 машин и 5 сотрудников</li>
+          <li>Пакетный подбор обраток на весь парк</li>
+          <li>Экспорт в таблицы и API-доступ</li>
+          <li>Персональный менеджер</li>
+          <li>Счёт на организацию, закрывающие документы</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--dark vb-btn--block" href="#start">Обсудить условия</a></div>
+      </div>
+    </div>
+    <p class="vb-note" style="text-align:center;margin-top:26px">Грузовладельцам всё бесплатно: размещение, отклики, переписка. Плата за гарантию оплаты — 1,5% от фрахта по желанию.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-31">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>Что входит</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-31">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-31" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Подробно</span>
+      <h2>Что входит в бесплатный тариф</h2>
+      <p class="vb-lead">Мы принципиально не делаем «пустой» бесплатный тариф, который показывает только количество заявок. Всё, что нужно для первой попутной загрузки, доступно без оплаты.</p>
+    </div>
+    <div class="vb-table-wrap">
+      <table class="vb-table">
+        <thead><tr><th>Функция</th><th>Старт · 0 ₽</th><th>Водитель · 590 ₽</th><th>Автопарк · 2 490 ₽</th></tr></thead>
+        <tbody>
+          <tr><td>Размещение грузов и маршрутов</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Раскрытие контакта</td><td>5 в сутки</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Направления в Telegram-боте</td><td>2</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Фильтры: крюк, цена за км, кузов</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Цена за километр в карточке</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Проверка контрагента</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Приоритет в подборе обраток</td><td>—</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Несколько машин и сотрудников</td><td>1</td><td>1</td><td class="vb-good">10 / 5</td></tr>
+          <tr><td>Экспорт и API</td><td>—</td><td>—</td><td class="vb-good">Да</td></tr>
+          <tr><td>Гарантия оплаты</td><td>1,5%</td><td class="vb-good">1,5%, выплата быстрее</td><td class="vb-good">1,5%, выплата быстрее</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-32">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>Почему так</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-32">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-32" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-5-7" style="gap:52px">
+      <div>
+        <span class="vb-eyebrow">Почему такая модель</span>
+        <h2>Бесплатный вход, платная частота</h2>
+        <p class="vb-lead">Мы не берём комиссию с рейса и не продаём доступ к базе. Вместо этого зарабатываем на тех, кто ездит много, и на защите сделок.</p>
+      </div>
+      <div>
+        <ul class="vb-checks">
+          <li><b>Подписка</b> — безлимит контактов и уведомлений для активных перевозчиков и автопарков.</li>
+          <li><b>Гарантия оплаты</b> — 1,5% от фрахта. Работает и как сервис, и как инструмент доверия.</li>
+          <li><b>Страхование груза</b> — от 420 ₽ за рейс, оформляется в заявке.</li>
+          <li><b>Продвижение</b> — выделение заявки на перегруженных направлениях, по желанию.</li>
+        </ul>
+        <p class="vb-note" style="margin-top:22px">Никаких скрытых платежей: цена рейса — то, что вы договорились с другой стороной. Сервис не удерживает процент с фрахта.</p>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-33">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>FAQ</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-33">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-33" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Оплата</span><h2>Оплата и возвраты</h2></div>
+    <div class="vb-faq">
+      <details open><summary>Можно ли платить за подписку со счёта компании?</summary><div class="vb-faq-body"><p>Да. Для юрлиц и ИП выставляем счёт и предоставляем закрывающие документы. На тарифе «Автопарк» это стандартная опция, на «Водителе» — по запросу.</p></div></details>
+      <details><summary>Вернёте ли деньги, если не пользовался?</summary><div class="vb-faq-body"><p>В течение 7 дней после первой оплаты — да, без вопросов. Дальше подписка действует до конца оплаченного периода и просто не продлевается.</p></div></details>
+      <details><summary>Что будет, если я не продлю подписку?</summary><div class="vb-faq-body"><p>Аккаунт вернётся на бесплатный тариф: маршруты, история рейсов и рейтинг сохраняются, но лимит контактов снова станет 5 в сутки. Заявки с гарантией оплаты продолжают действовать до завершения рейса.</p></div></details>
+      <details><summary>Сколько стоит гарантия оплаты?</summary><div class="vb-faq-body"><p>1,5% от суммы фрахта. Например, для рейса на 32 000 ₽ это 480 ₽. Платит та сторона, которая её включает (обычно грузовладелец), но выгодна она обоим.</p></div></details>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-34">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Тарифы</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-34">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/tarify.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-34" spellcheck="false"><section class="vb-sect vb-sect--paper" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div>
+          <h2>Начните с бесплатного — решите потом</h2>
+          <p class="vb-lead">В бете первые 3 месяца безлимита бесплатно, чтобы вы оценили сервис на своих реальных рейсах.</p>
+        </div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field"><label for="t-name">Имя</label><input class="vb-input" id="t-name" name="name" type="text" placeholder="Алексей"></div>
+          <div class="vb-field"><label for="t-phone">Телефон или Telegram</label><input class="vb-input" id="t-phone" name="contact" type="text" placeholder="+7 900 000-00-00"></div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Получить доступ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-35">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>Hero</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-35">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-35" spellcheck="false"><section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <span class="vb-badge"><span class="vb-dot"></span> 1,5% от фрахта · включается одной галочкой</span>
+    <h1 style="margin-top:22px;max-width:19ch">Деньги двигаются только после выгрузки</h1>
+    <p class="vb-lead" style="margin:22px 0 0;max-width:60ch">Гарантия оплаты — это не страховка и не кредит. Это расчётный контур: фрахт резервируется на счёте сервиса и разблокируется перевозчику после подтверждения выгрузки.</p>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-36">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>Как работает</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-36">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-36" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Схема</span><h2>Четыре шага без «на честном слове»</h2></div>
+    <div class="vb-grid vb-g4">
+      <div class="vb-card vb-num-card"><span class="vb-num">1</span><div><h4>Резерв</h4><p class="vb-note" style="margin:0">Грузовладелец включает гарантию в заявке — сумма фрахта резервируется.</p></div></div>
+      <div class="vb-card vb-num-card"><span class="vb-num">2</span><div><h4>Рейс</h4><p class="vb-note" style="margin:0">Перевозчик забирает груз. Статусы и фото фиксируются в заявке.</p></div></div>
+      <div class="vb-card vb-num-card"><span class="vb-num">3</span><div><h4>Подтверждение</h4><p class="vb-note" style="margin:0">Выгрузка подтверждена документами или в приложении — деньги разблокируются.</p></div></div>
+      <div class="vb-card vb-num-card"><span class="vb-num">4</span><div><h4>Выплата</h4><p class="vb-note" style="margin:0">Перевозчику в течение рабочего дня. При споре — пауза и разбор.</p></div></div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-37">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>Условия</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-37">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-37" spellcheck="false"><section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g2" style="gap:40px">
+      <div>
+        <span class="vb-eyebrow">Условия</span>
+        <h2>Сколько и за что</h2>
+        <p class="vb-lead">Прозрачная ставка без «от» и звёздочек. Комиссия считается от суммы фрахта, указанной в заявке.</p>
+        <div class="vb-card" style="margin-top:26px">
+          <table class="vb-table" style="min-width:0;font-size:14.5px">
+            <thead><tr><th>Фрахт рейса</th><th style="text-align:right">Гарантия 1,5%</th></tr></thead>
+            <tbody>
+              <tr><td>12 000 ₽</td><td style="text-align:right">180 ₽</td></tr>
+              <tr><td>24 000 ₽</td><td style="text-align:right">360 ₽</td></tr>
+              <tr><td>32 000 ₽</td><td style="text-align:right">480 ₽</td></tr>
+              <tr><td>80 000 ₽</td><td style="text-align:right">1 200 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Что покрывает</h3>
+        <ul class="vb-checks">
+          <li>Оплату фрахта после подтверждения выгрузки</li>
+          <li>Возврат денег грузовладельцу, если рейс не состоялся</li>
+          <li>Паузу выплаты и разбор при споре о повреждении</li>
+          <li>Фиксацию условий: цена, сроки, требования к кузову</li>
+        </ul>
+        <h3 style="margin-top:32px">Что не покрывает</h3>
+        <ul class="vb-checks vb-checks--x">
+          <li>Стоимость самого груза — это страхование, от 420 ₽ за рейс</li>
+          <li>Простой сверх согласованного времени — по договорённости сторон</li>
+          <li>Штрафы и убытки третьих лиц</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-38">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>Доверие</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-38">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-38" spellcheck="false"><section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g2" style="gap:48px;align-items:center">
+      <div>
+        <span class="vb-eyebrow">Почему это важно</span>
+        <h2>Без доверия попутные грузы не работают</h2>
+        <p class="vb-lead">Попутный рейс сводит двух незнакомых людей на один день. Если водитель не уверен в оплате, он берёт только знакомых, а заказчик — только проверенных. Гарантия снимает этот барьер и увеличивает число закрытых попутных рейсов — главную метрику продукта.</p>
+      </div>
+      <div class="vb-card" style="padding:34px">
+        <div class="vb-stats" style="grid-template-columns:1fr 1fr;border-radius:14px">
+          <div class="vb-stat"><div class="vb-stat-num">1,5<span>%</span></div><div class="vb-stat-lbl">от фрахта, без подписки</div></div>
+          <div class="vb-stat"><div class="vb-stat-num">1<span> день</span></div><div class="vb-stat-lbl">разблокировка после подтверждения</div></div>
+        </div>
+        <p class="vb-note" style="margin-top:18px">Гарантия не заменяет договор перевозки и проверку контрагента — она дополняет их и снимает риск неоплаты.</p>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-39">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>FAQ</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-39">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (1 КБ)</summary>
+    <textarea id="frag-39" spellcheck="false"><section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Вопросы</span><h2>Гарантия оплаты: детали</h2></div>
+    <div class="vb-faq">
+      <details open><summary>Это законно с точки зрения расчётов?</summary><div class="vb-faq-body"><p>Да, сервис выступает платёжным агентом по договору и работает через номинальный счёт. Деньги клиентов отделены от операционных средств компании. На этапе запуска схема реализуется совместно с банком-партнёром.</p></div></details>
+      <details><summary>Что если груз повреждён?</summary><div class="vb-faq-body"><p>Выгрузка фиксируется с фото. При расхождении заявка переходит в разбор, выплата приостанавливается. Если повреждение подтверждено — часть фрахта или стоимость ущерба удерживается по решению разбора, а при наличии страхования — компенсируется страховщиком.</p></div></details>
+      <details><summary>Обязательно ли включать гарантию?</summary><div class="vb-faq-body"><p>Нет. Это опция в заявке. Многие работают напрямую с постоянными контрагентами и не включают её. Гарантия нужна, когда стороны встречаются впервые или сумма рейса существенная.</p></div></details>
+      <details><summary>Кто платит 1,5%?</summary><div class="vb-faq-body"><p>Обычно грузовладелец — он включает гарантию при публикации. Но сторону можно поменять по договорённости: главное, чтобы оплата была проведена до старта рейса.</p></div></details>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+<section class="card" id="s-40">
+  <div class="card-head">
+    <div>
+      <div class="kicker">Гарантия оплаты</div>
+      <h3>CTA</h3>
+    </div>
+    <div class="card-actions">
+      <button class="btn" data-copy="frag-40">Скопировать HTML</button>
+      <a class="btn btn-ghost" href="pages/garantiya.html" target="_blank">Вся страница</a>
+    </div>
+  </div>
+  <details>
+    <summary>Показать код (0 КБ)</summary>
+    <textarea id="frag-40" spellcheck="false"><section class="vb-sect vb-sect--paper" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div><h2>Первый рейс с гарантией — бесплатно</h2><p class="vb-lead">В бете комиссию за гарантию не берём: попробуйте схему на реальном рейсе и решите, нужна ли она вам дальше.</p></div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field"><label for="r-phone">Телефон или Telegram</label><input class="vb-input" id="r-phone" name="contact" type="text" placeholder="+7 900 000-00-00"></div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Попробовать</button>
+          <p class="vb-form-note">Демо-форма. В Тильде подключите её к приёмнику заявок.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></textarea>
+  </details>
+</section>
+
+<h2>Альтернатива: импорт через расширение браузера</h2>
+<p>Папка <code>pages/</code> содержит целые страницы со встроенными стилями и картинками в base64.
+Откройте такую страницу в Chrome, нажмите расширение «HTML to Tilda», выберите всю страницу или секцию и вставьте в Zero Block (⌘V / Ctrl+V).
+Этот путь переносит и изображения, но требует включённой опции тестирования новых функций в профиле Тильды.</p>
+
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]');
+  if (!b) return;
+  var ta = document.getElementById(b.getAttribute('data-copy'));
+  if (!ta) return;
+  ta.select();
+  navigator.clipboard.writeText(ta.value).then(function () {
+    var old = b.textContent;
+    b.textContent = 'Скопировано ✓';
+    b.classList.add('done');
+    setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 1600);
+  });
+});
+</script>
+</div></body></html>
