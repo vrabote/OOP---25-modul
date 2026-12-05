@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тарифы</title>
+<meta name="description" content="vobratku.ru — сервис попутных и обратных грузов для грузоперевозчиков. Размещение и поиск бесплатны, оплата под защитой сервиса, без комиссии за договор.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   vobratku.ru — дизайн-система
+   Все правила самодостаточны и не зависят от JS.
+   Для импорта в Tilda Zero Block CSS инлайнится в HTML.
+   ============================================================ */
+
+:root {
+  --ink: #0A1F19;
+  --ink-2: #123127;
+  --ink-3: #1D4739;
+  --lime: #C9F24E;
+  --lime-dim: #A8D337;
+  --sand: #F3EEE3;
+  --paper: #FFFDF7;
+  --line: #DCD4C4;
+  --line-dark: rgba(255, 255, 255, .16);
+  --muted: #66756E;
+  --muted-light: #A9B8B1;
+  --amber: #E6A23C;
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --shadow-s: 0 1px 2px rgba(10, 31, 25, .06), 0 4px 14px rgba(10, 31, 25, .05);
+  --shadow-m: 0 18px 50px rgba(10, 31, 25, .13);
+  --wrap: 1180px;
+  --font: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body.vb {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01" 1;
+}
+
+.vb img { max-width: 100%; display: block; height: auto; }
+.vb a { color: inherit; text-decoration: none; }
+.vb p { margin: 0 0 1em; }
+.vb h1, .vb h2, .vb h3, .vb h4 {
+  margin: 0 0 .5em;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+.vb h1 { font-size: clamp(34px, 5.2vw, 62px); }
+.vb h2 { font-size: clamp(27px, 3.5vw, 42px); }
+.vb h3 { font-size: clamp(20px, 2.1vw, 25px); letter-spacing: -.015em; }
+.vb h4 { font-size: 18px; letter-spacing: -.01em; }
+.vb ul { margin: 0 0 1em; padding-left: 1.15em; }
+.vb li { margin-bottom: .45em; }
+
+/* ---------- Сетка ---------- */
+.vb-wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.vb-sect { padding: 96px 0; position: relative; }
+.vb-sect--tight { padding: 64px 0; }
+.vb-sect--paper { background: var(--paper); }
+.vb-sect--sand { background: var(--sand); }
+.vb-sect--ink { background: var(--ink); color: #F1F5F2; }
+.vb-sect--ink h2, .vb-sect--ink h3, .vb-sect--ink h1 { color: #fff; }
+.vb-sect--edge { border-top: 1px solid var(--line); }
+
+.vb-grid { display: grid; gap: 24px; }
+.vb-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vb-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vb-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vb-g-7-5 { grid-template-columns: 7fr 5fr; align-items: center; }
+.vb-g-5-7 { grid-template-columns: 5fr 7fr; align-items: center; }
+
+/* ---------- Типографика утилиты ---------- */
+.vb-lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--ink-3); max-width: 62ch; }
+.vb-sect--ink .vb-lead { color: #CBDBD4; }
+.vb-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 18px;
+}
+.vb-eyebrow::before {
+  content: ""; width: 22px; height: 2px; background: var(--lime-dim); border-radius: 2px;
+}
+.vb-sect--ink .vb-eyebrow { color: var(--lime); }
+.vb-sect--ink .vb-eyebrow::before { background: var(--lime); }
+.vb-muted { color: var(--muted); }
+.vb-sect--ink .vb-muted { color: var(--muted-light); }
+.vb-sect-head { max-width: 720px; margin-bottom: 52px; }
+.vb-sect-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+.vb-sect-head--center .vb-eyebrow { justify-content: center; }
+.vb-sect-head--center .vb-lead { margin-left: auto; margin-right: auto; }
+.vb-note { font-size: 14px; color: var(--muted); }
+.vb-sect--ink .vb-note { color: var(--muted-light); }
+
+/* ---------- Логотип ---------- */
+.vb-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -.03em; }
+.vb-logo-mark { width: 34px; height: 34px; flex: none; }
+.vb-logo-dot { color: var(--lime-dim); }
+.vb-sect--ink .vb-logo-dot, .vb-header--ink .vb-logo-dot { color: var(--lime); }
+
+/* ---------- Хедер ---------- */
+.vb-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 253, 247, .88);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.vb-header-in {
+  display: flex; align-items: center; gap: 28px;
+  height: 72px;
+}
+.vb-nav { display: flex; align-items: center; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 600; }
+.vb-nav a { color: var(--ink-2); opacity: .82; transition: opacity .15s; }
+.vb-nav a:hover { opacity: 1; }
+.vb-header-cta { display: flex; align-items: center; gap: 10px; margin-left: 4px; }
+
+/* ---------- Кнопки ---------- */
+.vb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 15px 26px; border-radius: 999px; border: 1.5px solid transparent;
+  font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em;
+  cursor: pointer; transition: transform .12s ease, background .18s, color .18s, border-color .18s, box-shadow .18s;
+  white-space: nowrap;
+}
+.vb-btn:active { transform: translateY(1px); }
+.vb-btn--primary { background: var(--lime); color: var(--ink); box-shadow: 0 8px 22px rgba(168, 211, 55, .35); }
+.vb-btn--primary:hover { background: #D7FF62; }
+.vb-btn--dark { background: var(--ink); color: #fff; }
+.vb-btn--dark:hover { background: var(--ink-3); }
+.vb-btn--ghost { border-color: currentColor; color: var(--ink); background: transparent; }
+.vb-btn--ghost:hover { background: rgba(10, 31, 25, .06); }
+.vb-sect--ink .vb-btn--ghost { color: #EAF1EE; border-color: rgba(255, 255, 255, .38); }
+.vb-sect--ink .vb-btn--ghost:hover { background: rgba(255, 255, 255, .1); }
+.vb-btn--sm { padding: 11px 18px; font-size: 14.5px; }
+.vb-btn--lg { padding: 18px 34px; font-size: 17px; }
+.vb-btn--block { width: 100%; }
+.vb-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ---------- Бейджи ---------- */
+.vb-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: rgba(201, 242, 78, .22); color: var(--ink-2); border: 1px solid rgba(168, 211, 55, .45);
+}
+.vb-badge--ink { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.vb-badge--outline { background: transparent; border-color: var(--line); color: var(--ink-3); }
+.vb-sect--ink .vb-badge--outline { border-color: rgba(255, 255, 255, .28); color: #D7E3DD; }
+.vb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime-dim); flex: none; }
+
+/* ---------- Hero ---------- */
+.vb-hero { padding: 68px 0 84px; overflow: hidden; }
+.vb-hero .vb-wrap { position: relative; }
+.vb-hero h1 { max-width: 15ch; }
+.vb-hero h1 em {
+  font-style: normal; white-space: nowrap;
+  background-image: linear-gradient(to top, var(--lime) 0 .17em, transparent .17em);
+  background-repeat: no-repeat; background-position: 0 100%;
+}
+.vb-hero .vb-lead { margin: 22px 0 30px; }
+.vb-hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 14px; color: var(--muted); }
+.vb-hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+/* Карточка рейса — «продуктовый» визуал героя */
+.vb-hero-visual { position: relative; }
+.vb-hero-photo {
+  border-radius: var(--r-l); overflow: hidden; box-shadow: var(--shadow-m);
+  aspect-ratio: 4 / 3.4; background: linear-gradient(150deg, #1D4739, #0A1F19);
+}
+.vb-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.vb-route-card {
+  position: absolute; left: -14px; bottom: -26px; width: min(360px, 88%);
+  background: var(--paper); border-radius: var(--r-m); padding: 18px;
+  box-shadow: var(--shadow-m); border: 1px solid var(--line);
+}
+.vb-route-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.vb-route-price { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.vb-route-row { display: flex; align-items: flex-start; gap: 12px; }
+.vb-route-path { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+.vb-route-pin { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink-2); }
+.vb-route-pin--end { background: var(--ink-2); }
+.vb-route-line { width: 2px; height: 34px; background: repeating-linear-gradient(to bottom, var(--line-dark) 0 4px, transparent 4px 8px); }
+.vb-route-places { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; font-weight: 600; }
+.vb-route-places small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.vb-route-foot {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted);
+}
+.vb-route-save { font-weight: 800; color: #2C7A3F; font-size: 14px; }
+
+/* ---------- Полоса статистики ---------- */
+.vb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: var(--r-m); overflow: hidden; }
+.vb-sect--ink .vb-stats { background: rgba(255, 255, 255, .16); }
+.vb-stat { background: var(--sand); padding: 26px 22px; }
+.vb-sect--ink .vb-stat { background: var(--ink); }
+.vb-stat-num { font-size: clamp(26px, 2.9vw, 36px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.vb-stat-num span { color: var(--lime-dim); }
+.vb-sect--ink .vb-stat-num span { color: var(--lime); }
+.vb-stat-lbl { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.vb-sect--ink .vb-stat-lbl { color: var(--muted-light); }
+
+/* ---------- Карточки ---------- */
+.vb-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m);
+  padding: 30px; box-shadow: var(--shadow-s); position: relative;
+}
+.vb-sect--sand .vb-card { background: var(--paper); }
+.vb-sect--ink .vb-card { background: var(--ink-2); border-color: var(--line-dark); box-shadow: none; }
+.vb-card--flat { box-shadow: none; }
+.vb-card--pad-s { padding: 22px; }
+.vb-card-icon {
+  width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+  background: rgba(201, 242, 78, .3); margin-bottom: 18px; color: var(--ink);
+}
+.vb-sect--ink .vb-card-icon { background: rgba(201, 242, 78, .16); color: var(--lime); }
+.vb-card h3 { margin-bottom: .4em; }
+.vb-card p:last-child { margin-bottom: 0; }
+.vb-card-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.vb-sect--ink .vb-card-foot { border-color: var(--line-dark); }
+
+/* Карточка с крупной цифрой-номером */
+.vb-num-card { display: flex; gap: 18px; align-items: flex-start; }
+.vb-num {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--lime); font-weight: 800; font-size: 16px;
+}
+.vb-sect--ink .vb-num { background: var(--lime); color: var(--ink); }
+
+/* ---------- Шаги ---------- */
+.vb-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.vb-step { position: relative; padding-top: 26px; border-top: 2px solid var(--line); }
+.vb-sect--ink .vb-step { border-color: var(--line-dark); }
+.vb-step::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; top: -17px; left: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--lime); color: var(--ink); font-weight: 800; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+}
+.vb-step h4 { margin: 8px 0 .35em; }
+.vb-step p { margin: 0; font-size: 15.5px; color: var(--muted); }
+.vb-sect--ink .vb-step p { color: var(--muted-light); }
+
+/* ---------- Списки с галочками ---------- */
+.vb-checks { list-style: none; padding: 0; margin: 0; }
+.vb-checks li { display: flex; gap: 11px; align-items: flex-start; margin-bottom: 13px; font-size: 15.5px; }
+.vb-checks li::before {
+  content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%;
+  background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.2l3 3 6-6.4' fill='none' stroke='%230A1F19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+.vb-checks--x li::before {
+  background: rgba(230, 162, 60, .22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 2.5l7 7M9.5 2.5l-7 7' fill='none' stroke='%23B26A12' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/11px no-repeat;
+}
+
+/* ---------- Как работает: две колонки-потока ---------- */
+.vb-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.vb-flow-col { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m); padding: 28px; }
+.vb-flow-col--dark { background: var(--ink-2); color: #EAF1EE; border-color: var(--line-dark); }
+.vb-flow-col--dark h3 { color: #fff; }
+.vb-flow-list { list-style: none; margin: 18px 0 0; padding: 0; }
+.vb-flow-list li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; margin: 0; }
+.vb-flow-col--dark .vb-flow-list li { border-color: var(--line-dark); }
+.vb-flow-list b { font-weight: 800; color: var(--lime-dim); min-width: 22px; }
+.vb-flow-col--dark .vb-flow-list b { color: var(--lime); }
+
+/* ---------- Таблица сравнения ---------- */
+.vb-card--table { padding: 0; overflow-x: auto; border-radius: var(--r-m); }
+.vb-table-wrap { overflow-x: auto; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--paper); }
+.vb-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+.vb-table th, .vb-table td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.vb-table th { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; background: var(--sand); }
+.vb-table tr:last-child td { border-bottom: 0; }
+.vb-table td:first-child { font-weight: 600; }
+.vb-table .vb-good { color: #23703C; font-weight: 700; }
+.vb-table .vb-bad { color: #A9531B; }
+.vb-table .is-us { background: rgba(201, 242, 78, .16); }
+
+/* ---------- Тарифы ---------- */
+.vb-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.vb-price {
+  display: flex; flex-direction: column; background: var(--paper);
+  border: 1px solid var(--line); border-radius: var(--r-l); padding: 30px;
+}
+.vb-price--featured { background: var(--ink); color: #EDF3F0; border-color: var(--ink); box-shadow: var(--shadow-m); transform: translateY(-8px); }
+.vb-price--featured h3 { color: #fff; }
+.vb-price--featured .vb-price-sum { color: var(--lime); }
+.vb-price--featured .vb-price-sub, .vb-price--featured .vb-price-feats li { color: #C3D3CC; }
+.vb-price--featured .vb-price-feats li::before { background-color: rgba(201, 242, 78, .18); }
+.vb-price-tag { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.vb-price--featured .vb-price-tag { color: var(--lime); }
+.vb-price-sum { font-size: 40px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.vb-price-sum small { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.vb-price--featured .vb-price-sum small { color: #A9B8B1; }
+.vb-price-sub { font-size: 14.5px; color: var(--muted); margin: 10px 0 20px; min-height: 44px; }
+.vb-price-feats { list-style: none; padding: 0; margin: 0 0 24px; font-size: 15px; }
+.vb-price-feats li { position: relative; padding-left: 25px; margin-bottom: 11px; }
+.vb-price-feats li::before {
+  content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.2l3 3 6-6.4' fill='none' stroke='%230A1F19' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;
+}
+.vb-price-cta { margin-top: auto; }
+
+/* ---------- Отзывы ---------- */
+.vb-quote { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m); padding: 28px; display: flex; flex-direction: column; }
+.vb-quote p { font-size: 16.5px; line-height: 1.55; margin-bottom: 22px; }
+.vb-quote-who { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+.vb-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--ink-3); color: var(--lime); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex: none; }
+.vb-quote-who b { display: block; font-size: 15px; }
+.vb-quote-who span { font-size: 13.5px; color: var(--muted); }
+.vb-stars { color: var(--amber); letter-spacing: 2px; font-size: 14px; margin-bottom: 12px; }
+
+/* ---------- FAQ (без JS) ---------- */
+.vb-faq { border-top: 1px solid var(--line); max-width: 860px; }
+.vb-faq details { border-bottom: 1px solid var(--line); }
+.vb-faq summary {
+  cursor: pointer; list-style: none; padding: 22px 44px 22px 0; position: relative;
+  font-weight: 700; font-size: 17.5px; letter-spacing: -.01em;
+}
+.vb-faq summary::-webkit-details-marker { display: none; }
+.vb-faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  font-size: 24px; font-weight: 400; color: var(--ink-3); line-height: 1;
+}
+.vb-faq details[open] summary::after { content: "–"; }
+.vb-faq .vb-faq-body { padding: 0 40px 24px 0; color: var(--muted); font-size: 15.5px; }
+.vb-faq .vb-faq-body p:last-child { margin-bottom: 0; }
+
+/* ---------- CTA-блок ---------- */
+.vb-cta {
+  background: var(--ink); color: #fff; border-radius: var(--r-l);
+  padding: 60px; position: relative; overflow: hidden;
+}
+.vb-cta::after {
+  content: ""; position: absolute; right: -140px; top: -140px; width: 420px; height: 420px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(201, 242, 78, .26), transparent 66%);
+  pointer-events: none;
+}
+.vb-cta h2 { max-width: 18ch; }
+.vb-cta .vb-lead { color: #C3D3CC; }
+.vb-cta-in { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+.vb-form { display: grid; gap: 12px; }
+.vb-field { display: grid; gap: 6px; }
+.vb-field label { font-size: 13px; font-weight: 600; color: #C3D3CC; }
+.vb-input {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .07); color: #fff; font-family: inherit; font-size: 15.5px;
+}
+.vb-input::placeholder { color: rgba(255, 255, 255, .45); }
+.vb-input:focus { outline: 2px solid var(--lime); outline-offset: 1px; background: rgba(255, 255, 255, .1); }
+.vb-form-note { font-size: 12.5px; color: var(--muted-light); margin: 4px 0 0; }
+
+/* ---------- Футер ---------- */
+.vb-footer { background: var(--ink); color: #C3D3CC; padding: 60px 0 34px; font-size: 15px; }
+.vb-footer a { color: #C3D3CC; }
+.vb-footer a:hover { color: #fff; }
+.vb-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+.vb-footer h4 { color: #fff; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+.vb-footer ul { list-style: none; padding: 0; margin: 0; }
+.vb-footer li { margin-bottom: 9px; }
+.vb-footer-bot { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13.5px; color: #8FA39B; }
+
+/* ---------- Мелочи ---------- */
+.vb-split-line { height: 1px; background: var(--line); margin: 44px 0; }
+.vb-kicker-lg { font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.4; letter-spacing: -.015em; }
+.vb-hl { background: linear-gradient(transparent 62%, rgba(201, 242, 78, .6) 0); }
+.vb-pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 26px; padding: 0; list-style: none; }
+.vb-pill-row li {
+  margin: 0; padding: 8px 15px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-2);
+}
+.vb-sect--ink .vb-pill-row li { background: rgba(255, 255, 255, .07); border-color: var(--line-dark); color: #D7E3DD; }
+.vb-aside { border-left: 3px solid var(--lime); padding: 4px 0 4px 20px; font-size: 16px; color: var(--ink-3); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1080px) {
+  .vb-g-7-5, .vb-g-5-7, .vb-cta-in { grid-template-columns: 1fr; }
+  .vb-hero-visual { margin-top: 56px; }
+  .vb-route-card { left: auto; right: 8px; bottom: -30px; }
+  .vb-stats { grid-template-columns: repeat(2, 1fr); }
+  .vb-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vb-footer-grid { grid-template-columns: 1fr 1fr; }
+  .vb-prices { grid-template-columns: 1fr; }
+  .vb-price--featured { transform: none; }
+}
+@media (max-width: 900px) {
+  .vb-header-in { flex-wrap: wrap; height: auto; padding-top: 11px; padding-bottom: 10px; gap: 10px; }
+  .vb-nav {
+    order: 3; width: 100%; margin-left: 0; gap: 18px; font-size: 14.5px;
+    overflow-x: auto; padding-bottom: 3px; scrollbar-width: none;
+  }
+  .vb-nav::-webkit-scrollbar { display: none; }
+  .vb-nav a { white-space: nowrap; }
+  .vb-header-cta { margin-left: auto; }
+  .vb-sect { padding: 68px 0; }
+  .vb-g3, .vb-steps, .vb-flow { grid-template-columns: 1fr; }
+  .vb-g2 { grid-template-columns: 1fr; }
+  .vb-cta { padding: 36px 26px; }
+  .vb-hero { padding: 40px 0 60px; }
+}
+@media (max-width: 620px) {
+  body.vb { font-size: 16px; }
+  .vb-wrap { padding: 0 18px; }
+  .vb-sect { padding: 54px 0; }
+  .vb-g4, .vb-stats { grid-template-columns: 1fr; }
+  .vb-card, .vb-flow-col { padding: 22px; }
+  .vb-btn { padding: 14px 20px; font-size: 15px; }
+  .vb-btn--lg { padding: 16px 24px; }
+  .vb-actions { flex-direction: column; align-items: stretch; }
+  .vb-actions .vb-btn { width: 100%; }
+  .vb-hero-meta { gap: 12px; font-size: 13px; }
+  .vb-footer-grid { grid-template-columns: 1fr; }
+  .vb-route-card { position: static; width: 100%; margin-top: -34px; }
+}
+
+</style>
+</head>
+<body class="vb">
+<header class="vb-header">
+  <div class="vb-wrap vb-header-in">
+    <a class="vb-logo" href="index.html" aria-label="vobratku.ru — на главную">
+<svg class="vb-logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A1F19"/><path d="M11 26.5V20l9-9 9 9v6.5" stroke="#C9F24E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 26.5v-6h7v6" stroke="#C9F24E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="11" r="3.2" fill="#C9F24E"/></svg>
+<span>vobratku<span class="vb-logo-dot">.</span>ru</span></a>
+    <nav class="vb-nav"><a href="kak-rabotaet.html">Как работает</a><a href="perevozchikam.html">Перевозчикам</a><a href="gruzovladelcam.html">Грузовладельцам</a><a href="tarify.html" style="opacity:1;color:#0A1F19">Тарифы</a><a href="garantiya.html">Гарантия</a></nav>
+    <div class="vb-header-cta">
+      <a class="vb-btn vb-btn--ghost vb-btn--sm" href="perevozchikam.html">Я перевозчик</a>
+      <a class="vb-btn vb-btn--primary vb-btn--sm" href="#start">Разместить груз</a>
+    </div>
+  </div>
+</header>
+<!--@section Hero-->
+<section class="vb-hero vb-sect--paper">
+  <div class="vb-wrap">
+    <span class="vb-eyebrow">Тарифы</span>
+    <h1 style="max-width:18ch">Бесплатно — это не триал</h1>
+    <p class="vb-lead" style="margin:22px 0 0;max-width:56ch">Просмотр, размещение и пять контактов в сутки не требуют оплаты и не заканчиваются через 14 дней. Платные тарифы снимают лимиты у тех, кто ездит постоянно.</p>
+  </div>
+</section>
+
+<!--@section Тарифы-->
+<section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-prices">
+      <div class="vb-price">
+        <div class="vb-price-tag">Старт</div>
+        <div class="vb-price-sum">0 ₽<small> / навсегда</small></div>
+        <div class="vb-price-sub">Разовые рейсы и знакомство с сервисом</div>
+        <ul class="vb-price-feats">
+          <li>Размещение грузов и маршрутов без лимита</li>
+          <li>Поиск и фильтры: направление, кузов, крюк</li>
+          <li>5 контактов в сутки</li>
+          <li>Telegram-бот: 2 направления</li>
+          <li>Проверка контрагента при просмотре</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--ghost vb-btn--block" href="#start">Начать бесплатно</a></div>
+      </div>
+      <div class="vb-price vb-price--featured">
+        <div class="vb-price-tag">Водитель</div>
+        <div class="vb-price-sum">590 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">Для водителя-одиночки и небольшого ИП</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Старта»</li>
+          <li>Безлимит контактов и откликов</li>
+          <li>Безлимит направлений в боте</li>
+          <li>Приоритет в подборе обратных грузов</li>
+          <li>Ускоренная выплата по гарантии</li>
+          <li>Скидка при оплате за год: 5 900 ₽</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--primary vb-btn--block" href="#start">Подключить</a></div>
+      </div>
+      <div class="vb-price">
+        <div class="vb-price-tag">Автопарк / экспедитор</div>
+        <div class="vb-price-sum">2 490 ₽<small> / мес</small></div>
+        <div class="vb-price-sub">До 10 машин и несколько пользователей</div>
+        <ul class="vb-price-feats">
+          <li>Всё из «Водителя»</li>
+          <li>До 10 машин и 5 сотрудников</li>
+          <li>Пакетный подбор обраток на весь парк</li>
+          <li>Экспорт в таблицы и API-доступ</li>
+          <li>Персональный менеджер</li>
+          <li>Счёт на организацию, закрывающие документы</li>
+        </ul>
+        <div class="vb-price-cta"><a class="vb-btn vb-btn--dark vb-btn--block" href="#start">Обсудить условия</a></div>
+      </div>
+    </div>
+    <p class="vb-note" style="text-align:center;margin-top:26px">Грузовладельцам всё бесплатно: размещение, отклики, переписка. Плата за гарантию оплаты — 1,5% от фрахта по желанию.</p>
+  </div>
+</section>
+
+<!--@section Что входит-->
+<section class="vb-sect vb-sect--paper">
+  <div class="vb-wrap">
+    <div class="vb-sect-head">
+      <span class="vb-eyebrow">Подробно</span>
+      <h2>Что входит в бесплатный тариф</h2>
+      <p class="vb-lead">Мы принципиально не делаем «пустой» бесплатный тариф, который показывает только количество заявок. Всё, что нужно для первой попутной загрузки, доступно без оплаты.</p>
+    </div>
+    <div class="vb-table-wrap">
+      <table class="vb-table">
+        <thead><tr><th>Функция</th><th>Старт · 0 ₽</th><th>Водитель · 590 ₽</th><th>Автопарк · 2 490 ₽</th></tr></thead>
+        <tbody>
+          <tr><td>Размещение грузов и маршрутов</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Раскрытие контакта</td><td>5 в сутки</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Направления в Telegram-боте</td><td>2</td><td class="vb-good">Без лимита</td><td class="vb-good">Без лимита</td></tr>
+          <tr><td>Фильтры: крюк, цена за км, кузов</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Цена за километр в карточке</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Проверка контрагента</td><td class="vb-good">Да</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Приоритет в подборе обраток</td><td>—</td><td class="vb-good">Да</td><td class="vb-good">Да</td></tr>
+          <tr><td>Несколько машин и сотрудников</td><td>1</td><td>1</td><td class="vb-good">10 / 5</td></tr>
+          <tr><td>Экспорт и API</td><td>—</td><td>—</td><td class="vb-good">Да</td></tr>
+          <tr><td>Гарантия оплаты</td><td>1,5%</td><td class="vb-good">1,5%, выплата быстрее</td><td class="vb-good">1,5%, выплата быстрее</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!--@section Почему так-->
+<section class="vb-sect vb-sect--ink">
+  <div class="vb-wrap">
+    <div class="vb-grid vb-g-5-7" style="gap:52px">
+      <div>
+        <span class="vb-eyebrow">Почему такая модель</span>
+        <h2>Бесплатный вход, платная частота</h2>
+        <p class="vb-lead">Мы не берём комиссию с рейса и не продаём доступ к базе. Вместо этого зарабатываем на тех, кто ездит много, и на защите сделок.</p>
+      </div>
+      <div>
+        <ul class="vb-checks">
+          <li><b>Подписка</b> — безлимит контактов и уведомлений для активных перевозчиков и автопарков.</li>
+          <li><b>Гарантия оплаты</b> — 1,5% от фрахта. Работает и как сервис, и как инструмент доверия.</li>
+          <li><b>Страхование груза</b> — от 420 ₽ за рейс, оформляется в заявке.</li>
+          <li><b>Продвижение</b> — выделение заявки на перегруженных направлениях, по желанию.</li>
+        </ul>
+        <p class="vb-note" style="margin-top:22px">Никаких скрытых платежей: цена рейса — то, что вы договорились с другой стороной. Сервис не удерживает процент с фрахта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--@section FAQ-->
+<section class="vb-sect vb-sect--sand">
+  <div class="vb-wrap">
+    <div class="vb-sect-head"><span class="vb-eyebrow">Оплата</span><h2>Оплата и возвраты</h2></div>
+    <div class="vb-faq">
+      <details open><summary>Можно ли платить за подписку со счёта компании?</summary><div class="vb-faq-body"><p>Да. Для юрлиц и ИП выставляем счёт и предоставляем закрывающие документы. На тарифе «Автопарк» это стандартная опция, на «Водителе» — по запросу.</p></div></details>
+      <details><summary>Вернёте ли деньги, если не пользовался?</summary><div class="vb-faq-body"><p>В течение 7 дней после первой оплаты — да, без вопросов. Дальше подписка действует до конца оплаченного периода и просто не продлевается.</p></div></details>
+      <details><summary>Что будет, если я не продлю подписку?</summary><div class="vb-faq-body"><p>Аккаунт вернётся на бесплатный тариф: маршруты, история рейсов и рейтинг сохраняются, но лимит контактов снова станет 5 в сутки. Заявки с гарантией оплаты продолжают действовать до завершения рейса.</p></div></details>
+      <details><summary>Сколько стоит гарантия оплаты?</summary><div class="vb-faq-body"><p>1,5% от суммы фрахта. Например, для рейса на 32 000 ₽ это 480 ₽. Платит та сторона, которая её включает (обычно грузовладелец), но выгодна она обоим.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!--@section CTA-->
+<section class="vb-sect vb-sect--paper" id="start">
+  <div class="vb-wrap">
+    <div class="vb-cta">
+      <div class="vb-cta-in">
+        <div>
+          <h2>Начните с бесплатного — решите потом</h2>
+          <p class="vb-lead">В бете первые 3 месяца безлимита бесплатно, чтобы вы оценили сервис на своих реальных рейсах.</p>
+        </div>
+        <form class="vb-form" action="#" method="post">
+          <div class="vb-field"><label for="t-name">Имя</label><input class="vb-input" id="t-name" name="name" type="text" placeholder="Алексей"></div>
+          <div class="vb-field"><label for="t-phone">Телефон или Telegram</label><input class="vb-input" id="t-phone" name="contact" type="text" placeholder="+7 900 000-00-00"></div>
+          <button class="vb-btn vb-btn--primary vb-btn--block" type="submit">Получить доступ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="vb-footer">
+  <div class="vb-wrap">
+    <div class="vb-footer-grid">
+      <div>
+        <a class="vb-logo" href="index.html" style="color:#fff">
+          <svg class="vb-logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#C9F24E"/><path d="M11 26.5V20l9-9 9 9v6.5" stroke="#0A1F19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 26.5v-6h7v6" stroke="#0A1F19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="11" r="3.2" fill="#0A1F19"/></svg>
+          <span>vobratku<span class="vb-logo-dot">.</span>ru</span>
+        </a>
+        <p style="margin-top:18px;max-width:32ch;font-size:14.5px;color:#8FA39B">
+          Попутные и обратные грузы для тех, кто едет. Без комиссии за договор.
+        </p>
+        <p style="font-size:14px;color:#8FA39B">
+          <a href="mailto:hello@vobratku.ru">hello@vobratku.ru</a><br>
+          Поддержка: 8 800 000-00-00, ежедневно 7:00–22:00 МСК
+        </p>
+      </div>
+      <div>
+        <h4>Сервис</h4>
+        <ul>
+          <li><a href="kak-rabotaet.html">Как это работает</a></li>
+          <li><a href="tarify.html">Тарифы</a></li>
+          <li><a href="garantiya.html">Гарантия оплаты</a></li>
+          <li><a href="index.html#faq">Вопросы и ответы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Пользователям</h4>
+        <ul>
+          <li><a href="perevozchikam.html">Перевозчикам</a></li>
+          <li><a href="gruzovladelcam.html">Грузовладельцам</a></li>
+          <li><a href="perevozchikam.html#telegram">Telegram-бот с грузами</a></li>
+          <li><a href="index.html#start">Оставить заявку</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="#">Пользовательское соглашение</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+          <li><a href="#">Правила размещения грузов</a></li>
+          <li><a href="#">Обработка персональных данных</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="vb-footer-bot">
+      <span>© 2026 vobratku.ru · Сервис поиска попутных грузов</span>
+      <span>Демонстрационный макет. Данные в примерах рейсов — иллюстративные.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
