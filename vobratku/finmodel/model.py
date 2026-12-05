@@ -31,10 +31,16 @@ class Config:
     mau_share: float = 0.34                       # доля активных от накопленной базы
     liquidity_ramp_months: int = 22               # срок выхода на целевую ликвидность
     liquidity_min: float = 0.12                   # доля целевых сделок в 1-й месяц
-    paid_share_of_mau: float = 0.155              # конверсия активных в платящих
-    mix_driver: float = 0.78                      # структура платящих
-    mix_fleet: float = 0.19
-    mix_dispatcher: float = 0.03
+    paid_share_of_mau: float = 0.035              # факультативный PRO: автопарки и API
+    mix_driver: float = 0.30                      # структура платящих (PRO)
+    mix_fleet: float = 0.55
+    mix_dispatcher: float = 0.15
+
+    # Добровольный взнос на развитие (1% с успешной сделки)
+    voluntary_rate: float = 0.01                  # 1% от фрахта
+    voluntary_attach_early: float = 0.28          # отклик в первый месяц
+    voluntary_attach_mature: float = 0.32         # целевой отклик (привычка + бонусы)
+    voluntary_ramp_months: int = 12
 
     # Транзакционные сервисы
     deals_per_active_carrier: float = 3.1         # согласованных рейсов в месяц
@@ -78,7 +84,7 @@ def build():
         registered += new_reg
         mau = int(registered * C.mau_share * (0.45 + 0.55 * min(1, i / 9)))
 
-        # подписки: расширение платящих с учётом оттока
+        # подписки: только факультативный PRO-набор, база бесплатна навсегда
         target_paid = mau * C.paid_share_of_mau
         paid = int(paid_prev * (1 - C.churn_paid) + max(0, target_paid - paid_prev * (1 - C.churn_paid)) * 0.82)
         paid = min(paid, int(target_paid * 1.02))
@@ -95,7 +101,13 @@ def build():
         guarantee_rev = gmv * C.guarantee_attach * C.guarantee_fee
         insurance_rev = deals * C.insurance_attach * C.insurance_price
         boost_rev = mau * C.boost_revenue_per_mau
-        tx_rev = guarantee_rev + insurance_rev + boost_rev
+
+        # добровольный взнос: 1% от фрахта по успешным сделкам
+        attach = (C.voluntary_attach_early
+                  + (C.voluntary_attach_mature - C.voluntary_attach_early)
+                  * min(1, i / C.voluntary_ramp_months))
+        voluntary_rev = gmv * C.voluntary_rate * attach
+        tx_rev = guarantee_rev + insurance_rev + boost_rev + voluntary_rev
 
         revenue = sub_rev + tx_rev
 
@@ -112,7 +124,8 @@ def build():
             month=ym(i), new_reg=new_reg, registered=registered, mau=mau, paid=paid,
             arpu=round(arpu), sub_rev=round(sub_rev), deals=int(deals), gmv=round(gmv),
             guarantee_rev=round(guarantee_rev), insurance_rev=round(insurance_rev),
-            boost_rev=round(boost_rev), revenue=round(revenue),
+            boost_rev=round(boost_rev), voluntary_rev=round(voluntary_rev),
+            voluntary_attach=round(attach * 100, 1), revenue=round(revenue),
             cost_var=round(cost_var), cost_team=cost_team, cost_mkt=round(cost_mkt),
             cost_total=round(cost_total), ebitda=round(ebitda), tax=round(tax), net=round(net),
             ebitda_margin=round(ebitda / revenue * 100, 1) if revenue else 0,
@@ -148,9 +161,11 @@ def main():
         y = r["month"][:4]
         a = years.setdefault(y, dict(revenue=0, cost_total=0, ebitda=0, mau=0, paid=0,
                                      deals=0, gmv=0, sub_rev=0, guarantee_rev=0,
-                                     insurance_rev=0, boost_rev=0, cost_team=0, cost_mkt=0))
+                                     insurance_rev=0, boost_rev=0, cost_team=0, cost_mkt=0,
+                                     voluntary_rev=0))
         for k in ("revenue", "cost_total", "ebitda", "deals", "gmv", "sub_rev",
-                  "guarantee_rev", "insurance_rev", "boost_rev", "cost_team", "cost_mkt"):
+                  "guarantee_rev", "insurance_rev", "boost_rev", "cost_team", "cost_mkt",
+                  "voluntary_rev"):
             a[k] += r[k]
         a["mau"] = r["mau"]              # на конец года
         a["paid"] = r["paid"]
@@ -178,15 +193,15 @@ def main():
     global C
     base = C
     scen_defs = {
-        "Пессимистичный": dict(paid_share_of_mau=0.08, deals_per_active_carrier=1.8,
-                               guarantee_attach=0.07, insurance_attach=0.07,
-                               cac_paid=1200, churn_paid=0.11, reg_base=900,
+        "Пессимистичный": dict(voluntary_attach_early=0.10, voluntary_attach_mature=0.12,
+                               deals_per_active_carrier=1.8, guarantee_attach=0.07,
+                               insurance_attach=0.07, cac_paid=1200, reg_base=900,
                                mau_share=0.26, liquidity_ramp_months=34,
                                team_fixed=[1_400_000, 1_700_000, 2_100_000]),
         "Базовый": {},
-        "Оптимистичный": dict(paid_share_of_mau=0.22, deals_per_active_carrier=4.2,
-                              guarantee_attach=0.22, insurance_attach=0.16,
-                              cac_paid=300, churn_paid=0.04, reg_base=2000),
+        "Оптимистичный": dict(voluntary_attach_early=0.40, voluntary_attach_mature=0.46,
+                              deals_per_active_carrier=4.2, guarantee_attach=0.22,
+                              insurance_attach=0.16, cac_paid=300, reg_base=2000),
     }
     scen_rows = []
     for name, over in scen_defs.items():
@@ -215,33 +230,34 @@ def main():
          ["Выручка за 36 мес., ₽", fmt(total_rev)],
          ["GMV (объём перевезённых фрахтов) за 36 мес., ₽", fmt(total_gmv)],
          ["MAU перевозчиков на конец 3-го года", fmt(rows[-1]["mau"])],
-         ["Платящих подписчиков на конец 3-го года", fmt(rows[-1]["paid"])],
-         ["Доля транзакционной выручки на 3-й год, %",
-          f'{(rows[-1]["guarantee_rev"] + rows[-1]["insurance_rev"] + rows[-1]["boost_rev"]) / rows[-1]["revenue"] * 100:.0f}%'],
-         ["ARPU по подписке (смешанный), ₽/мес", fmt(rows[0]["arpu"])],
+         ["Подписчиков PRO (факультативно) на конец 3-го года", fmt(rows[-1]["paid"])],
+         ["Доля добровольных взносов на 3-й год, %",
+          f'{rows[-1]["voluntary_rev"] / rows[-1]["revenue"] * 100:.0f}%'],
+         ["Отклик на взнос к 3-му году, %", f'{rows[-1]["voluntary_attach"]}'],
+         ["Подписка PRO (факультативно), ₽/мес", fmt(rows[0]["arpu"])],
          ]))
     md.append("\n## По годам\n")
-    md.append(table(["Год", "MAU", "Платящих", "GMV, ₽", "Выручка, ₽", "Расходы, ₽",
+    md.append(table(["Год", "MAU", "PRO", "GMV, ₽", "Выручка, ₽", "Расходы, ₽",
                      "EBITDA, ₽", "EBITDA margin"], yrows))
     md.append("\n## Структура выручки по годам\n")
     yrows2 = []
     for y, a in years.items():
         yrows2.append([y,
-                       f'{a["sub_rev"] / a["revenue"] * 100:.0f}%',
+                       f'{a["voluntary_rev"] / a["revenue"] * 100:.0f}%',
                        f'{a["guarantee_rev"] / a["revenue"] * 100:.0f}%',
                        f'{a["insurance_rev"] / a["revenue"] * 100:.0f}%',
-                       f'{a["boost_rev"] / a["revenue"] * 100:.0f}%'])
-    md.append(table(["Год", "Подписки", "Гарантия оплаты", "Страхование", "Продвижение"], yrows2))
+                       f'{a["boost_rev"] / a["revenue"] * 100:.0f}%',
+                       f'{a["sub_rev"] / a["revenue"] * 100:.0f}%'])
+    md.append(table(["Год", "Взнос 1%", "Гарантия оплаты", "Страхование", "Продвижение",
+                     "PRO-набор"], yrows2))
     md.append("\n## Три сценария\n")
     md.append(table(["Сценарий", "Нужно финансирование, ₽", "EBITDA > 0", "Выручка 3-го года, ₽",
-                     "Платящих на конец 3-го года", "EBITDA margin 3-го года"], scen_rows))
+                     "PRO на конец 3-го года", "EBITDA margin 3-го года"], scen_rows))
     md.append("\n## Помесячно (первые 18 месяцев и точка безубыточности)\n")
-    prow = []
-    for r in rows:
-        if r["month"] <= ym(17) or (be and r["month"] in (be["month"],)):
-            prow.append([r["month"], fmt(r["mau"]), fmt(r["paid"]), fmt(r["revenue"]),
-                         fmt(r["cost_total"]), fmt(r["ebitda"]), f'{r["ebitda_margin"]:.0f}%'])
-    md.append(table(["Месяц", "MAU", "Платящих", "Выручка", "Расходы", "EBITDA", "Margin"], prow))
+    md.append(table(["Месяц", "MAU", "PRO", "Взнос 1%", "Выручка", "Расходы", "EBITDA", "Margin"],
+                    [[r["month"], fmt(r["mau"]), fmt(r["paid"]), fmt(r["voluntary_rev"]),
+                      fmt(r["revenue"]), fmt(r["cost_total"]), fmt(r["ebitda"]),
+                      f'{r["ebitda_margin"]:.0f}%'] for r in rows if r["month"] <= ym(17)]))
     md.append("\n> Полные помесячные данные — в `model.csv`.\n")
     md.append("""
 ## Ключевые развилки модели
@@ -250,19 +266,21 @@ def main():
 
 | Допущение | Пессимистично | База | Оптимистично | Комментарий |
 |---|---|---|---|---|
-| Конверсия MAU → платная подписка | 8% | 15,5% | 22% | Самый чувствительный параметр. 15% — уровень «профессиональных» площадок, где за доступ платят постоянно (АТИ, Roolz); для бесплатной по входу платформы реалистично 10–18% |
+| **Отклик на добровольный взнос 1%** | 12% | 32% | 46% | Главный параметр модели. Ниже 12% сервис не окупается только взносами и живёт за счёт гарантии и страхования |
 | Сделок на активного перевозчика в месяц | 1,8 | 3,1 | 4,2 | Ограничено физикой: 1–2 рейса в неделю + попутные загрузки |
 | Доля сделок с гарантией оплаты | 7% | 14% | 22% | Растёт по мере того, как платформа становится реальным платёжным контуром |
 | CAC перевозчика, ₽ | 1 200 | 620 | 300 | Дешевле всего — через водительские Telegram-каналы и сарафан, дороже — таргет |
 | Месячный отток платящих | 11% | 7% | 4% | Сезонность: зимой отток выше |
 
-**Главный вывод.** Бесплатная база без ограничений на контакты не окупается подпиской —
-она окупается сервисами вокруг рейса. Поэтому в продукте «бесплатно навсегда» — это
-поиск, размещение маршрута и первые контакты, а деньги приходят из (1) безлимитных
-контактов и уведомлений, (2) гарантии оплаты, (3) страхования и (4) продвижения.
-При этом сама гарантия оплаты не просто статья дохода: она снимает главный барьер
-доверия между незнакомыми водителем и грузовладельцем и напрямую повышает заполняемость
-попутных рейсов — то есть работает на главную метрику продукта.
+**Главный вывод.** Модель «бесплатно + 1% с успешной сделки» работает, но держится на
+одном числе — доле тех, кто реально переводит. При отклике около 30% взносы дают
+чуть больше половины выручки, остальное приносят гарантия оплаты и страхование.
+Подписка остаётся как факультативный PRO-набор (безлимит уведомлений, API, несколько
+машин) и как страховка на случай, если отклик окажется ниже 15%.
+
+Практическое следствие для продукта: взнос просим **после выгрузки**, показываем сумму
+в рублях, а не в процентах, и даём за него что-то ощутимое — приоритет в подборе
+обратных грузов. Это не подаяние, а дешёвая подписка по факту.
 """)
     open("report.md", "w", encoding="utf-8").write("\n".join(md))
     print("\n".join(md[:60]))
