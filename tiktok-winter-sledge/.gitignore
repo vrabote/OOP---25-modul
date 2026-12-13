@@ -1,0 +1,5 @@
+# промежуточные файлы (пересобираются через render.py / audio.py)
+video/silent.mp4
+video/cover.jpg
+vo/mix.wav
+__pycache__/
