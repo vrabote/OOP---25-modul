@@ -1,268 +1,294 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Christmas-y ambient music bed for the "Sanki" TikTok.
-Original simple music-box melody + warm pad + sleigh bells + sparkle.
-No voiceover.
-
-Output: out/music.wav (48 kHz, stereo)
+Energetic Christmas-pop music bed for the Sanki TikTok v2.
+124 BPM, sleigh bells, punchy drums, bright bell melody, warm bass.
+Original. Output: out/music.wav (48kHz stereo)
 """
-
-import math, os, wave, subprocess, shutil
+import math, os, wave
 import numpy as np
 from scipy import signal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
-DUR = 36.0
+DUR = 32.0
 N = int(SR * DUR)
-t = np.arange(N) / SR
+rng = np.random.default_rng(20261225)
 
-rng = np.random.default_rng(1225)
-
-def note_hz(semi_from_a4):
-    return 440.0 * 2 ** (semi_from_a4 / 12.0)
-
-def db(x):
-    return 10 ** (x / 20.0)
-
-def place(buf, sig, at, gain=1.0):
-    i = int(at * SR)
-    if i >= len(buf) or i < 0:
-        return
-    j = min(len(buf), i + len(sig))
-    if j <= 0:
-        return
-    src_off = 0
-    if i < 0:
-        src_off = -i
-        i = 0
-    buf[i:j] += sig[src_off:src_off + (j-i)] * gain
-
-def env(n, a=0.01, d=0.2, s=0.6, r=0.3):
-    a_n = max(1, int(a * SR))
-    d_n = max(1, int(d * SR))
-    r_n = max(1, int(r * SR))
-    total = a_n + d_n + r_n
-    if n <= total:
-        # scale down
-        a_n = max(1, int(n * a / (a+d+r)))
-        d_n = max(1, int(n * d / (a+d+r)))
-        r_n = max(1, n - a_n - d_n)
-    s_n = max(0, n - a_n - d_n - r_n)
-    aa = np.linspace(0, 1, a_n)
-    dd = np.linspace(1, s, d_n)
-    ss = np.ones(s_n) * s
-    rr = np.linspace(s, 0, r_n)
-    return np.concatenate([aa, dd, ss, rr])[:n]
-
-def bell(freq, dur, amp=0.12, bright=1.0):
-    n = int(dur * SR)
-    tt = np.arange(n) / SR
-    sig = np.zeros(n)
-    # bell-like partials
-    partials = [(1.0, 1.0, 2.2), (2.0, 0.45*bright, 3.0), (3.0, 0.18*bright, 4.0),
-                (4.2, 0.10*bright, 5.5), (5.4, 0.06*bright, 6.5), (6.8, 0.03*bright, 7.5)]
-    for mult, g, decay in partials:
-        sig += g * np.sin(2*math.pi*freq*mult*tt) * np.exp(-tt * decay)
-    # gentle attack
-    attack = max(1, int(0.008 * SR))
-    e = np.ones(n)
-    e[:attack] = np.linspace(0, 1, attack) ** 0.5
-    return sig * e * amp
-
-def soft_tone(freq, dur, amp=0.08):
-    n = int(dur * SR)
-    tt = np.arange(n) / SR
-    sig = (np.sin(2*math.pi*freq*tt) * 0.7 +
-           np.sin(2*math.pi*freq*2*tt) * 0.2 +
-           np.sin(2*math.pi*freq*3*tt) * 0.06)
-    a = int(0.02 * SR)
-    r = int(min(0.6*SR, n*0.4))
-    e = np.ones(n)
-    e[:a] = np.linspace(0, 1, a)
-    e[-r:] *= np.linspace(1, 0, r) ** 1.5
-    return sig * e * amp
-
-def pad(freqs, dur, amp=0.06):
-    n = int(dur * SR)
-    tt = np.arange(n) / SR
-    sig = np.zeros(n)
-    for f in freqs:
-        for det, g in [(-0.004, 0.3), (0.0, 0.4), (0.005, 0.3)]:
-            sig += g * np.sin(2*math.pi*f*(1+det)*tt + rng.uniform(0, 6.28))
-    # slow movement
-    sig *= 0.75 + 0.25 * np.sin(2*math.pi*0.08*tt + 0.5)
-    a = int(1.8 * SR)
-    r = int(2.0 * SR)
-    e = np.ones(n)
-    e[:a] = np.linspace(0, 1, a) ** 1.6
-    e[-r:] = np.linspace(1, 0, r) ** 1.4
-    return sig * e * amp
-
-def lowpass(x, cutoff, order=2):
-    sos = signal.butter(order, cutoff / (SR/2), btype='low', output='sos')
-    return signal.sosfiltfilt(sos, x)
-
-def highpass(x, cutoff, order=2):
-    sos = signal.butter(order, cutoff / (SR/2), btype='high', output='sos')
-    return signal.sosfiltfilt(sos, x)
-
-# --- harmony (C major / A minor feel, warm & nostalgic) ---
-# Chord progression, 4 bars each, ~84 BPM in 4/4 = 2.857s per bar
-BPM = 84.0
+BPM = 124.0
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
 
-# semitones from A4: C4 = -9, D4=-7, E4=-5, F4=-4, G4=-2, A4=0, B4=2, C5=3
-# Progression: Cmaj7 - Am7 - Fmaj7 - Gsus4/G (warm, nostalgic)
-CHORDS = [
-    [-9, -5, -2, 2],   # Cmaj7
-    [-12, -9, -5, 0],  # Am7
-    [-16, -12, -9, -5],# Fmaj7
-    [-14, -9, -7, -2], # Gsus4/add9-ish
-]
+def note_hz(semi_from_a4): return 440.0 * 2 ** (semi_from_a4 / 12.0)
+def db(x): return 10 ** (x/20)
+def clamp01(x): return np.clip(x,0,1)
 
-pad_bus = np.zeros(N)
-bell_bus = np.zeros(N)
+def place(buf, sig, at, gain=1.0):
+    i = int(at * SR)
+    if i >= N: return
+    j = min(N, i + len(sig))
+    if j <= 0: return
+    s0 = max(0, -i)
+    buf[max(0,i):j] += sig[s0:s0 + (j-max(0,i))] * gain
+
+def env_exp(n, attack=0.005, decay=0.3, shape=4.0):
+    a = max(1, int(attack*SR))
+    e = np.ones(n)
+    e[:a] = np.linspace(0,1,a)
+    e[a:] = np.exp(-shape * np.linspace(0,1,n-a))
+    return e
+
+def lowpass(x, cutoff, order=2):
+    cutoff = min(cutoff, SR/2 - 100)
+    sos = signal.butter(order, cutoff/(SR/2), btype='low', output='sos')
+    return signal.sosfiltfilt(sos, x)
+
+def highpass(x, cutoff, order=2):
+    sos = signal.butter(order, cutoff/(SR/2), btype='high', output='sos')
+    return signal.sosfiltfilt(sos, x)
+
+def bandpass(x, lo, hi, order=2):
+    return lowpass(highpass(x, lo, order), hi, order)
+
+# --- kick ---
+def kick(dur=0.35, amp=0.9):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    # pitch sweep
+    f = 55 + 90*np.exp(-tt*40)
+    phase = 2*np.pi*np.cumsum(f)/SR
+    body = np.sin(phase) * np.exp(-tt*18)
+    click = np.sin(2*np.pi*1600*tt) * np.exp(-tt*120) * 0.25
+    return (body + click) * amp
+
+# --- snare/clap ---
+def snare(dur=0.25, amp=0.35):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    noise = rng.normal(0,1,n)
+    noise = bandpass(noise, 1200, 9000)
+    tone = np.sin(2*np.pi*180*tt) * np.exp(-tt*30) * 0.4
+    env = np.exp(-tt*18)
+    # clap texture
+    clap = np.zeros(n)
+    for off in [0, 0.008, 0.016, 0.024]:
+        i = int(off*SR)
+        if i < n: clap[i:] += np.exp(-np.arange(n-i)/SR*60) * 0.25
+    clap = bandpass(clap * rng.normal(0,1,n), 1500, 8000)
+    return (noise*env*0.7 + tone*env + clap*0.5) * amp
+
+# --- hat / sleigh jingle ---
+def hat(dur=0.08, amp=0.12, bright=True):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    noise = rng.normal(0,1,n)
+    hi = 6000 if bright else 4000
+    noise = bandpass(noise, 5000, min(hi+6000, SR//2-200))
+    return noise * np.exp(-tt*(55 if bright else 28)) * amp
+
+def sleigh(dur=0.18, amp=0.08):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    noise = rng.normal(0,1,n)
+    noise = bandpass(noise, 4000, 14000)
+    # little metallic pings
+    sig = noise * np.exp(-tt*22) * 0.6
+    for _ in range(5):
+        f = rng.uniform(3500, 9000)
+        sig += np.sin(2*np.pi*f*tt) * np.exp(-tt*rng.uniform(35,70)) * 0.12
+    return sig * amp
+
+# --- bass ---
+def bass_note(freq, dur, amp=0.28):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    sig = np.sin(2*np.pi*freq*tt)*0.8 + np.sin(2*np.pi*freq*2*tt)*0.25 + np.sin(2*np.pi*freq*3*tt)*0.08
+    # slight saturation
+    sig = np.tanh(sig*1.4)
+    a = max(1,int(0.01*SR))
+    r = max(1,int(0.04*SR))
+    e = np.ones(n)
+    e[:a] = np.linspace(0,1,a)
+    e[-r:] = np.linspace(1,0,r)
+    return lowpass(sig, 900) * e * amp
+
+# --- bell / music box ---
+def bell(freq, dur, amp=0.10, bright=1.0):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    sig = np.zeros(n)
+    partials = [(1.0,1.0,2.4),(2.0,0.4*bright,3.2),(3.0,0.18*bright,4.2),(4.2,0.10*bright,5.5),(5.4,0.05*bright,6.5)]
+    for mult,g,decay in partials:
+        sig += g*np.sin(2*np.pi*freq*mult*tt)*np.exp(-tt*decay)
+    a = max(1,int(0.006*SR))
+    e = np.ones(n); e[:a] = np.linspace(0,1,a)**0.5
+    return sig*e*amp
+
+# --- pad ---
+def pad(freqs, dur, amp=0.045):
+    n = int(dur*SR)
+    tt = np.arange(n)/SR
+    sig = np.zeros(n)
+    for f in freqs:
+        for det,g in [(-0.004,0.3),(0.0,0.4),(0.005,0.3)]:
+            sig += g*np.sin(2*np.pi*f*(1+det)*tt + rng.uniform(0,6.28))
+    sig *= 0.75 + 0.25*np.sin(2*np.pi*0.12*tt + 0.4)
+    a = int(0.8*SR); r = int(1.2*SR)
+    e = np.ones(n)
+    e[:a] = np.linspace(0,1,a)**1.5
+    e[-r:] = np.linspace(1,0,r)**1.3
+    return sig*e*amp
+
+# ------------- build tracks -------------
+drums = np.zeros(N)
 bass_bus = np.zeros(N)
+bells_bus = np.zeros(N)
+pad_bus = np.zeros(N)
 
-pos = 0.0
-bar_i = 0
-while pos < DUR + 2:
-    ch = CHORDS[bar_i % len(CHORDS)]
-    root = ch[0]
-    # pad
+# Chords (C major upbeat): C, Am, F, G
+# semitones from A4: C4=-9, D4=-7, E4=-5, F4=-4, G4=-2, A4=0, B4=2, C5=3
+CHORDS = [
+    [-9, -5, -2, 3],   # C
+    [-12, -9, -5, 0],  # Am
+    [-16, -12, -9, 0], # F
+    [-14, -10, -7, -2],# G
+]
+BASS_ROOTS = [-21, -24, -28, -26] # C2, A1, F1, G1
+
+# drums: 4 bars loop
+total_bars = int(math.ceil(DUR / BAR)) + 2
+for bar in range(total_bars):
+    t0 = bar * BAR
+    if t0 > DUR: break
+    # kick on 1 and 3 (and a little pickup)
+    place(drums, kick(0.32, 0.85), t0 + 0*BEAT)
+    place(drums, kick(0.28, 0.72), t0 + 2*BEAT)
+    # extra kick for energy on some bars
+    if bar % 2 == 1:
+        place(drums, kick(0.22, 0.45), t0 + 2.5*BEAT)
+    # snare on 2 and 4
+    place(drums, snare(0.22, 0.38), t0 + 1*BEAT)
+    place(drums, snare(0.22, 0.40), t0 + 3*BEAT)
+    # hats 8th notes
+    for i in range(8):
+        tt = t0 + i * BEAT * 0.5
+        bright = (i % 2 == 0)
+        place(drums, hat(0.07, 0.10 if bright else 0.07, bright=bright), tt)
+    # sleigh bells on offbeats / 8ths (Christmas feel)
+    for i in range(8):
+        tt = t0 + i * BEAT * 0.5
+        a = 0.065 if i % 2 == 1 else 0.035
+        place(drums, sleigh(0.15, a), tt)
+
+# bass: 8th-note pattern
+for bar in range(total_bars):
+    t0 = bar * BAR
+    root = BASS_ROOTS[bar % 4]
+    fifth = root + 7
+    # bouncy pattern: root, root, fifth, root, root, root, fifth, root
+    pattern = [root, root, fifth, root, root, root, fifth, root]
+    durs =    [0.45, 0.20, 0.35, 0.25, 0.45, 0.20, 0.35, 0.25]
+    for i,(p,d) in enumerate(zip(pattern,durs)):
+        tt = t0 + i * BEAT * 0.5
+        place(bass_bus, bass_note(note_hz(p), d*BEAT, 0.26), tt)
+
+# pads
+for bar in range(total_bars):
+    t0 = bar * BAR
+    ch = CHORDS[bar % 4]
     freqs = [note_hz(s) for s in ch] + [note_hz(ch[0]+12)]
-    place(pad_bus, pad(freqs, BAR*1.15, amp=0.055), pos)
-    # soft bass
-    place(bass_bus, soft_tone(note_hz(root-12), BAR*0.95, amp=0.07), pos)
-    place(bass_bus, soft_tone(note_hz(root-12), BAR*0.95, amp=0.04), pos + BAR*0.5)
-    bar_i += 1
-    pos += BAR
+    place(pad_bus, pad(freqs, BAR*1.05, amp=0.042), t0)
 
-# --- music-box melody (original, simple, Christmas-winter feel) ---
-# Melody in C major, higher register
-# Note names as semitones from A4: C5=3, D5=5, E5=7, F5=8, G5=10, A5=12, B5=14, C6=15
+# melody - bright, catchy, Christmas-y
 C5,D5,E5,F5,G5,A5,B5,C6 = 3,5,7,8,10,12,14,15
-E6 = 19
-G4 = -2
-A4 = 0
-B4 = 2
+D6,E6 = 17,19
+G4,A4,B4 = -2,0,2
 
-# (beat_offset_in_beats, semitone, duration_beats, amp)
 melody = [
-    # phrase 1 (bars 1-2) - gentle opening
-    (0, E5, 1.0, 0.11), (1, G5, 1.0, 0.10), (2, A5, 1.5, 0.11), (3.5, G5, 0.5, 0.08),
-    (4, E5, 1.0, 0.10), (5, D5, 1.0, 0.09), (6, C5, 2.0, 0.11),
-    # phrase 2 (bars 3-4)
-    (8, D5, 1.0, 0.10), (9, E5, 1.0, 0.10), (10, G5, 1.5, 0.11), (11.5, E5, 0.5, 0.08),
-    (12, D5, 1.0, 0.09), (13, C5, 1.0, 0.09), (14, D5, 2.0, 0.09),
-    # phrase 3 (bars 5-6) - lift
-    (16, E5, 1.0, 0.11), (17, G5, 1.0, 0.11), (18, C6, 1.5, 0.12), (19.5, B5, 0.5, 0.09),
-    (20, A5, 1.0, 0.10), (21, G5, 1.0, 0.10), (22, E5, 2.0, 0.11),
-    # phrase 4 (bars 7-8) - answer
-    (24, F5, 1.0, 0.10), (25, E5, 1.0, 0.09), (26, D5, 1.0, 0.09), (27, E5, 1.0, 0.09),
-    (28, C5, 2.0, 0.11), (30, G4, 1.0, 0.07), (31, B4, 1.0, 0.07),
-    # phrase 5 (bars 9-10) - repeat with variation
-    (32, E5, 1.0, 0.11), (33, G5, 1.0, 0.10), (34, A5, 1.5, 0.11), (35.5, G5, 0.5, 0.08),
-    (36, E5, 1.0, 0.10), (37, D5, 1.0, 0.09), (38, C5, 2.0, 0.11),
-    # phrase 6 (bars 11-12)
-    (40, D5, 1.0, 0.10), (41, E5, 1.0, 0.10), (42, G5, 1.0, 0.11), (43, A5, 1.0, 0.10),
-    (44, G5, 1.0, 0.10), (45, E5, 1.0, 0.09), (46, D5, 2.0, 0.09),
-    # phrase 7 (bars 13-14) - ending
-    (48, C5, 1.0, 0.10), (49, E5, 1.0, 0.10), (50, G5, 2.0, 0.11),
-    (52, A5, 1.0, 0.09), (53, G5, 1.0, 0.09), (54, E5, 2.0, 0.10),
-    # phrase 8 (bars 15-16) - resolve
-    (56, D5, 1.0, 0.09), (57, C5, 1.0, 0.09), (58, D5, 1.0, 0.08), (59, E5, 1.0, 0.08),
-    (60, C5, 3.0, 0.10),
+    # phrase A
+    (0, E5, 0.5, 0.11), (0.5, E5, 0.5, 0.09), (1, G5, 0.75, 0.12), (1.75, A5, 0.25, 0.08),
+    (2, G5, 0.5, 0.10), (2.5, E5, 0.5, 0.09), (3, C5, 1.0, 0.11),
+    (4, D5, 0.5, 0.10), (4.5, E5, 0.5, 0.10), (5, D5, 0.5, 0.09), (5.5, C5, 0.5, 0.09),
+    (6, D5, 1.0, 0.10), (7, G4, 1.0, 0.08),
+    # phrase B
+    (8, E5, 0.5, 0.11), (8.5, E5, 0.5, 0.09), (9, G5, 0.75, 0.12), (9.75, A5, 0.25, 0.08),
+    (10, C6, 0.5, 0.12), (10.5, B5, 0.5, 0.10), (11, A5, 1.0, 0.11),
+    (12, G5, 0.5, 0.10), (12.5, A5, 0.5, 0.10), (13, G5, 0.5, 0.09), (13.5, E5, 0.5, 0.09),
+    (14, C5, 1.5, 0.11),
+    # phrase A2
+    (16, E5, 0.5, 0.11), (16.5, G5, 0.5, 0.10), (17, A5, 0.75, 0.12), (17.75, G5, 0.25, 0.08),
+    (18, E5, 0.5, 0.10), (18.5, D5, 0.5, 0.09), (19, C5, 1.0, 0.11),
+    (20, D5, 0.5, 0.10), (20.5, E5, 0.5, 0.10), (21, G5, 0.5, 0.10), (21.5, E5, 0.5, 0.09),
+    (22, D5, 1.0, 0.10), (23, E5, 0.5, 0.08), (23.5, D5, 0.5, 0.07),
+    # phrase C (ending lift)
+    (24, C5, 0.5, 0.11), (24.5, D5, 0.5, 0.10), (25, E5, 0.5, 0.11), (25.5, G5, 0.5, 0.11),
+    (26, A5, 0.75, 0.12), (26.75, G5, 0.25, 0.09), (27, E5, 1.0, 0.10),
+    (28, G5, 0.5, 0.11), (28.5, A5, 0.5, 0.10), (29, C6, 1.0, 0.12),
+    (30, G5, 0.5, 0.10), (30.5, E5, 0.5, 0.09), (31, C5, 1.5, 0.11),
 ]
 
-# Place melody twice? Or just once with a gentle repeat. 64 beats at 84 BPM = ~45s, enough.
-for beat_off, semi, dur_beats, amp in melody:
-    t_sec = beat_off * BEAT
-    if t_sec > DUR - 0.5:
-        continue
-    dur_sec = dur_beats * BEAT * 0.95
-    # music-box bell tone
-    place(bell_bus, bell(note_hz(semi), dur_sec * 1.4, amp=amp, bright=1.1), t_sec)
-    # soft octave shimmer for some notes
-    if semi >= E5 and dur_beats >= 1.0:
-        place(bell_bus, bell(note_hz(semi+12), dur_sec * 0.9, amp=amp*0.18, bright=0.8), t_sec + 0.01)
+# play melody twice (32 beats = 8 bars = ~15.5s at 124bpm, twice = 31s)
+for repeat in range(2):
+    offset_beats = repeat * 32
+    for beat_off, semi, dur_beats, amp in melody:
+        t_sec = (offset_beats + beat_off) * BEAT
+        if t_sec > DUR - 0.2: continue
+        dur_sec = dur_beats * BEAT * 0.92
+        place(bells_bus, bell(note_hz(semi), dur_sec * 1.3, amp=amp, bright=1.15), t_sec)
+        # octave sparkle on strong notes
+        if dur_beats >= 0.75:
+            place(bells_bus, bell(note_hz(semi+12), dur_sec*0.8, amp=amp*0.16, bright=0.9), t_sec+0.005)
 
-# --- sleigh bells / jingle texture (subtle) ---
-jingle_bus = np.zeros(N)
-# create a few jingle bursts
-jingle_times = [0.5, 4.2, 9.0, 14.2, 19.0, 23.8, 27.2, 31.0, 33.5]
-for jt in jingle_times:
-    # short burst of high filtered noise
-    n = int(0.35 * SR)
-    tt = np.arange(n) / SR
-    noise = rng.normal(0, 1, n)
-    # bandpass-ish via highpass then lowpass
-    burst = noise * np.exp(-tt * 10) * 0.03
-    place(jingle_bus, burst, jt)
-    # a couple of tiny metallic pings
-    for k in range(3):
-        f = rng.uniform(2500, 5500)
-        ping_n = int(0.12 * SR)
-        tt2 = np.arange(ping_n) / SR
-        ping = np.sin(2*math.pi*f*tt2) * np.exp(-tt2 * 40) * 0.008
-        place(jingle_bus, ping, jt + rng.uniform(0, 0.15))
+# extra sparkle arpeggios
+for bar in range(total_bars):
+    t0 = bar * BAR
+    ch = CHORDS[bar % 4]
+    # light arpeggio
+    for i in range(4):
+        note = ch[i % len(ch)] + 12
+        tt = t0 + i * BEAT
+        place(bells_bus, bell(note_hz(note), BEAT*0.7, amp=0.03, bright=0.8), tt + BEAT*0.5)
 
-# --- sparkle / shimmer ---
-sparkle = np.zeros(N)
-for _ in range(60):
-    at = rng.uniform(0.5, DUR - 1.0)
-    f = note_hz(rng.choice([C6, E5+12, G5+12, B5, D5+12, A5+12]))
-    place(sparkle, bell(f, 0.8, amp=0.015, bright=1.3), at)
-
-# --- soft wind/winter noise bed (very subtle) ---
-noise = rng.normal(0, 1, N)
-wind = lowpass(noise, 800) * 0.012
-wind = highpass(wind, 80)
-# gentle swell in middle
-wind_shape = 0.6 + 0.4 * np.sin(np.linspace(0, math.pi, N))
-wind *= wind_shape
+# riser / whoosh into scene 1 (tiny) and a soft impact
+impact = np.zeros(N)
+n_imp = int(0.15*SR)
+tt = np.arange(n_imp)/SR
+place(impact, np.sin(2*np.pi*80*tt)*np.exp(-tt*30)*0.25, 0.05)
 
 # --- mix ---
-music = pad_bus * 0.9 + bass_bus * 0.7 + bell_bus * 1.0 + jingle_bus * 0.55 + sparkle * 0.6 + wind
+music = drums*0.85 + bass_bus*0.9 + pad_bus*1.0 + bells_bus*1.0 + impact
 
-# overall shape: fade in, gentle presence, fade out
+# shape
 shape = np.ones(N)
-fi = int(1.5 * SR)
-fo = int(2.8 * SR)
-shape[:fi] = np.linspace(0.0, 1.0, fi) ** 1.4
-shape[-fo:] = np.linspace(1.0, 0.0, fo) ** 1.8
-# slight swell toward middle
-shape *= 0.88 + 0.12 * np.sin(np.linspace(0, math.pi, N))
+fi = int(0.4*SR)
+fo = int(2.2*SR)
+shape[:fi] = np.linspace(0,1,fi)**1.5
+shape[-fo:] = np.linspace(1,0,fo)**1.8
+# energy arc
+shape *= 0.90 + 0.10*np.sin(np.linspace(0, math.pi, N))
 music *= shape
 
-# gentle stereo
 music = highpass(music, 35)
-music = lowpass(music, 14000)
+music = lowpass(music, 14500)
 
 # normalize
 rms = np.sqrt(np.mean(music**2))
-music = music / (rms + 1e-9) * db(-16)
-# soft limit
-music = np.tanh(music * 1.2) / 1.2
+music = music / (rms + 1e-9) * db(-14)
+music = np.tanh(music*1.3) / 1.3
 peak = np.max(np.abs(music))
-music = music / (peak + 1e-9) * 0.92
+music = music / (peak + 1e-9) * 0.94
 
-# stereo with slight width
+# stereo
 left = music
-right = np.roll(music, 80) * 0.98 + music * 0.02
+right = np.roll(music, 70) * 0.98 + music*0.02
 right = right[:N]
-stereo = np.stack([left, right], axis=1)
-stereo = np.clip(stereo, -1, 1)
+stereo = np.stack([left,right], axis=1)
+stereo = np.clip(stereo,-1,1)
 
-os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-out = os.path.join(HERE, "out", "music.wav")
-pcm = (stereo * 32767).astype(np.int16)
-with wave.open(out, 'wb') as wf:
-    wf.setnchannels(2)
-    wf.setsampwidth(2)
-    wf.setframerate(SR)
+os.makedirs(os.path.join(HERE,"out"), exist_ok=True)
+out = os.path.join(HERE,"out","music.wav")
+pcm = (stereo*32767).astype(np.int16)
+with wave.open(out,'wb') as wf:
+    wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
     wf.writeframes(pcm.tobytes())
 print("music ->", out, f"{DUR:.1f}s")
